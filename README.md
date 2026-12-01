@@ -2,19 +2,22 @@
 
 The professional portfolio and printable CV of **Thongchan Thananate (Klao)**, covering technical product delivery, applied AI, analytics, integrations, and digital product launches.
 
-**Production release: v1.3.2 · 21 November 2026**
+**Production release: v1.3.3 · 2 December 2026**
 
 - [Live portfolio](https://klao-thongchan.github.io/)
+- [Capabilities & architecture](https://klao-thongchan.github.io/capabilities/)
 - [Curriculum vitae](https://klao-thongchan.github.io/cv/)
 - [Test environment](https://klao-thongchan.github.io/test/)
 
 ## What’s in the portfolio
 
-- A concise introduction, career snapshot, and contact actions.
+- A concise introduction, career snapshot, work diagrams, and contact actions.
 - Selected projects with business context, responsibilities, outcomes, and expandable walkthroughs.
+- A dedicated [Capabilities & Architecture](https://klao-thongchan.github.io/capabilities/) showcase with domain filtering, localized SVG diagrams, delivery blueprint, and skill matrix.
+- Bilingual English / Thai (`EN` / `TH`) switching across the portfolio, capabilities showcase, and CV, using isolated local storage keys.
 - Hiring perspectives for Engineering & Solutions and Product & Delivery, shareable through the `role` query parameter.
 - Experience, capabilities, education, credentials, and languages.
-- Light and dark themes, with separate production and test preferences.
+- Light and dark themes, with separate production (`klao:prod:*`) and test (`klao:test:*`) preferences.
 - A printable CV with a native browser print / save-as-PDF action.
 - A cursor-responsive Three.js contour background behind the introduction.
 
@@ -31,19 +34,24 @@ The pinned dependency is Three.js 0.180.0, built with esbuild 0.25.9: approximat
 | Path | Purpose |
 | --- | --- |
 | `index.html` | Production portfolio content and metadata |
+| `capabilities/` | Production capabilities showcase, workflow diagrams, and skill matrix |
+| `assets/capabilities/` | Localized English and Thai capability architecture SVGs |
 | `css/portfolio.css` | Active portfolio layout, themes, responsive styles, and background |
-| `js/app.js` | Theme controls, hiring perspectives, and project anchors |
+| `js/app.js`, `js/capabilities.js` | Theme controls, hiring perspectives, domain filtering, scrollspy, and project anchors |
+| `js/i18n.js`, `js/i18n-data.js` | Bilingual English / Thai localization controller and dictionary (`klao:prod:lang`) |
+| `js/analytics.js` | Privacy-compliant GA4 tracking (`G-2LC6E9M4Q2`), PII redaction, and `production` tagging |
 | `js/cursor-field.js` | Optional Three.js field and rendering lifecycle |
 | `js/vendor/` | Local Three.js bundle, license, and build instructions |
-| `js/theme.js`, `js/utilities.js` | Preferences, copyright year, and release footer |
-| `cv/` | Printable CV, styles, and print controls |
-| `test/` | Isolated preview of the portfolio, CV, and staging architecture |
+| `js/theme.js`, `js/utilities.js` | Preferences (`klao:prod:theme`), copyright year, and release footer |
+| `cv/` | Printable bilingual CV, styles, and print controls |
+| `test/` | Isolated preview of the portfolio, capabilities, CV, and staging architecture |
 | `edge/` | Reverse-proxy ingress (NGINX) and Cloudflare Worker edge inspection |
 | `services/` | Node.js 22 LTS microservices, stateless HMAC auth, schema validation, and database engine |
 | `specs/` | Architectural specifications for Phases 0 through 4 (LTS migration, threat models, runbooks) |
+| `AGENTS.md`, `docs/PROMOTE_TEST_TO_PROD_SOP.md` | AI-agent promotion SOP and release gates for pushing `test/` to production |
 | `version.json`, `test/version.json` | Independent release versions |
 | `scripts/generate-version.js` | Build date, commit, and environment metadata |
-| `verify_prod.js`, `test/verify.js` | Asset, reference, and environment checks |
+| `verify_prod.js`, `test/verify.js` | Asset, reference, i18n, GA4, and environment isolation checks |
 | `scripts/verify-cursor-field.html` | Browser-based rendering lifecycle checks |
 
 The active portfolio uses static HTML, custom CSS, and native JavaScript modules; no framework or runtime CSS compiler is needed. Legacy Jekyll layouts, posts (`_posts/`), `Gemfile`, and bundled legacy scripts (including `mermaid.min.js` and `jquery-3.6.0.min.js`) have been removed; only active static assets (`assets/img/favicon/` and `assets/img/404*.jpg`) and archived historical CSS/JS under `test/legacy_archive/` remain. The CV retains its existing Google Analytics, font, and icon integrations; the portfolio page loads only local resources.
@@ -85,6 +93,15 @@ GitHub Pages currently publishes the repository root from the `main` branch (bra
 The `.github/workflows/pages.yml` workflow has been migrated from EOL Ruby 3.0 / Jekyll and deprecated Actions to a static Node.js 22 LTS pipeline (`actions/checkout@v4`, `actions/setup-node@v4`, `actions/configure-pages@v5`, `actions/upload-pages-artifact@v3`, and `actions/deploy-pages@v4`) that generates version metadata and runs both verification suites before artifact upload. For branch-based releases, generate and commit version metadata before pushing. The displayed commit identifies the source revision used when generating metadata.
 
 ## Version History
+
+### v1.3.3 — Capabilities showcase, bilingual EN/TH support, GA4 audit & promotion SOP
+**Release date:** 2 December 2026
+
+- **Promoted Capabilities showcase & diagrams:** Published `capabilities/index.html`, `js/capabilities.js`, and 8 EN/TH architecture SVGs under `assets/capabilities/` alongside updated project work diagrams and header scrollspy on `index.html`.
+- **Bilingual English / Thai (`EN` / `TH`) localization:** Promoted `js/i18n.js` and `js/i18n-data.js` with production storage key `klao:prod:lang`, localized document titles without ` — Test` suffixes, and updated printable CV (`cv/index.html`, `cv/css/cv.css`, `cv/js/cv.js`).
+- **De-staging & zero-script 404:** Removed all `preview-bar` / `#preview-version` elements, enforced `klao:prod:theme` and `klao:prod:lang`, applied `index, follow` robots directives, canonical URLs, OpenGraph metadata, updated `sitemap.xml`, and replaced `404.html` with a root-relative, zero-script bilingual error page.
+- **GA4 production audit & CSP sync:** Audited all 83 `data-analytics-event` and 221 `data-analytics-param-*` attributes across production pages; configured `js/analytics.js` to tag non-test traffic with `environment: 'production'` (keeping `debug_mode` isolated to `/test`); synchronized production CSP headers in HTML and `edge/nginx-ingress.conf`; and expanded `verify_prod.js` with production i18n, GA4, and SEO checks.
+- **Promotion SOP & version bump:** Created `AGENTS.md` and `docs/PROMOTE_TEST_TO_PROD_SOP.md`, tagged pre-promotion production (`backup/prod-v1.3.2-20261202`), bumped `version.json` to `1.3.3` and `test/version.json` to `1.3.4`, and regenerated build metadata.
 
 ### v1.3.2 — November 2026 CVE remediation & legacy Jekyll removal
 **Release date:** 21 November 2026

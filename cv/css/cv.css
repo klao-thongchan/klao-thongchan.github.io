@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Thongchan Thananate CV - Isolated Curriculm Vitae Styling
+   Thongchan Thananate CV - Isolated Curriculum Vitae Styling
    ========================================================================== */
 
 /* Design Tokens */
@@ -21,7 +21,7 @@
 }
 
 body {
-  font-family: 'Inter', -apple-system, sans-serif;
+  font-family: 'Inter', 'IBM Plex Sans Thai', 'Noto Sans Thai', 'Sukhumvit Set', 'Thonburi', -apple-system, sans-serif;
   color: var(--text-dark);
   background-color: var(--bg-screen);
   line-height: 1.5;
@@ -31,14 +31,16 @@ body {
 
 /* Print control bar */
 .control-bar {
-  max-width: 21cm;
+  width: min(100% - 2rem, 21cm);
   margin: 1.5rem auto 0 auto;
   padding: 0.75rem 1.5rem;
   background: white;
   border-radius: 8px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 0.75rem 1rem;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
   border: 1px solid var(--border);
 }
@@ -72,17 +74,16 @@ body {
   transform: scale(0.98);
 }
 
-/* Page Setup */
+/* Continuous Page Container */
 .page {
   background: white;
-  width: 21cm;
-  height: 29.7cm;
-  padding: 1.2cm 1.5cm;
+  width: min(100% - 2rem, 21cm);
+  height: auto;
+  padding: 1.4cm 1.5cm;
   margin: 1.5rem auto;
+  border-radius: 6px;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   box-sizing: border-box;
-  position: relative;
-  overflow: hidden;
 }
 
 /* CV Layout Styles */
@@ -99,17 +100,19 @@ body {
 }
 
 .name-title {
-  font-size: 1.75rem;
+  font-size: clamp(1.3rem, 2.8vw, 1.75rem);
   font-weight: 700;
   color: var(--primary);
   letter-spacing: -0.025em;
+  line-height: 1.25;
 }
 
 .thai-name {
+  display: inline-block;
   font-size: 1.125rem;
   font-weight: 500;
   color: var(--text-muted);
-  margin-left: 0.5rem;
+  margin-left: 0.35rem;
 }
 
 .tagline {
@@ -124,8 +127,8 @@ body {
 .contact-grid {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
+  justify-content: flex-start;
+  gap: 0.45rem 1.25rem;
   margin-top: 0.75rem;
   font-size: 0.8125rem;
   color: var(--text-muted);
@@ -135,6 +138,8 @@ body {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .contact-item a {
@@ -151,15 +156,16 @@ body {
   width: 14px;
   height: 14px;
   fill: var(--secondary);
+  flex-shrink: 0;
 }
 
 /* Sections */
 .section {
-  margin-bottom: 1rem;
+  margin-bottom: 1.15rem;
 }
 
 .section-title {
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   font-weight: 700;
   color: var(--primary);
   text-transform: uppercase;
@@ -175,20 +181,30 @@ body {
 .summary-text {
   font-size: 0.875rem;
   color: var(--text-muted);
-  text-align: justify;
+  text-align: start;
   line-height: 1.6;
+  overflow-wrap: break-word;
 }
 
 /* Experience Items */
 .exp-item {
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.9rem;
 }
 
 .exp-header {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
   font-size: 0.875rem;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.2rem;
+}
+
+.exp-header > div:first-child,
+.edu-item > div:first-child {
+  min-width: 0;
+  flex: 1 1 260px;
 }
 
 .exp-role {
@@ -217,9 +233,10 @@ body {
   padding-left: 0.875rem;
   font-size: 0.8125rem;
   color: var(--text-muted);
-  margin-bottom: 0.15rem;
-  line-height: 1.45;
-  text-align: justify;
+  margin-bottom: 0.25rem;
+  line-height: 1.5;
+  text-align: start;
+  overflow-wrap: break-word;
 }
 
 .exp-bullets li::before {
@@ -236,53 +253,34 @@ body {
   margin-top: 0.2rem;
 }
 
-/* Grid for Partners */
-.partners-cv-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.65rem;
-}
-
-.partner-cv-item {
-  font-size: 0.8125rem;
-  color: var(--text-dark);
-  background: #f8fafc;
-  padding: 0.45rem 0.6rem;
-  border-radius: 6px;
-  border-left: 3px solid var(--secondary);
-}
-
-.partner-cv-desc {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  margin-top: 0.15rem;
-  line-height: 1.35;
-}
-
 /* Grid for Skills */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem 1.5rem;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
 }
 
 .skills-category {
+  display: grid;
+  grid-template-columns: minmax(11.5rem, 14rem) 1fr;
+  gap: 0.15rem 1rem;
+  align-items: baseline;
   font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
 .skills-cat-title {
   font-weight: 700;
   color: var(--primary);
-  margin-bottom: 0.15rem;
-  font-size: 0.8125rem;
 }
 
 .skills-cat-values {
   color: var(--text-muted);
-  line-height: 1.4;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
-/* Grid for Education & References */
+/* Grid for Education */
 .edu-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -292,6 +290,9 @@ body {
 .edu-item {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
   font-size: 0.8125rem;
 }
 
@@ -308,82 +309,20 @@ body {
 .edu-date {
   color: var(--text-light);
   font-weight: 500;
+  white-space: nowrap;
 }
 
-.ref-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-}
-
-.ref-item {
-  font-size: 0.8125rem;
-  line-height: 1.4;
-}
-
-.ref-name {
-  font-weight: 700;
-  color: var(--text-dark);
-}
-
-.ref-title {
-  color: var(--text-muted);
-  font-size: 0.75rem;
-  margin-bottom: 0.15rem;
-}
-
-.ref-contact {
-  color: var(--text-light);
-  font-size: 0.75rem;
-  display: flex;
-  flex-direction: column;
-}
-
-.ref-contact a {
-  color: var(--text-light);
-  text-decoration: none;
-}
-
-.ref-contact a:hover {
-  color: var(--secondary);
-}
-
-/* Page Footer / Page Number */
+/* In-flow Document Footer */
 .page-footer {
-  position: absolute;
-  bottom: 1cm;
-  left: 2cm;
-  right: 2cm;
+  margin-top: 1.5rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   font-size: 0.75rem;
   color: var(--text-light);
-  border-top: 1px solid var(--border);
-  padding-top: 0.5rem;
-}
-
-/* Print Styles */
-@media print {
-  body {
-    background-color: white;
-  }
-
-  .control-bar {
-    display: none !important;
-  }
-
-  .page {
-    margin: 0 !important;
-    box-shadow: none !important;
-    page-break-after: always;
-    break-after: page;
-  }
-
-  /* Chrome margins workaround */
-  @page {
-    size: A4;
-    margin: 0;
-  }
 }
 
 /* Website Version Indicator */
@@ -394,68 +333,167 @@ body {
   font-size: 0.75rem;
   line-height: 1.4;
   font-family: 'Inter', -apple-system, sans-serif;
-  color: var(--text-light); /* Slate-500 equivalent */
+  color: var(--text-light);
   box-sizing: border-box;
 }
 
-@media print {
-  .site-version {
-    display: none !important;
-  }
-}
-
-/* Helper Classes to Eliminate Inline Styles */
+/* Helper Classes */
 .exp-subheader {
   font-size: 0.75rem;
   color: var(--text-light);
-  margin-top: -0.15rem;
-  margin-bottom: 0.25rem;
+  margin-top: 0.1rem;
+  margin-bottom: 0.3rem;
+  line-height: 1.4;
   font-weight: 500;
 }
 
 .expertise-text {
   font-weight: 500;
-  text-align: center;
-  line-height: 1.8;
-}
-
-.page2-header {
-  border-bottom: 2px solid var(--primary);
-  padding-bottom: 0.5rem;
-  margin-bottom: 1rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-}
-
-.font-125 {
-  font-size: 1.25rem;
-}
-
-.cv-tag {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--text-light);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.45rem;
-}
-
-.skills-cat-title {
-  display: inline-block;
-  width: 220px;
-  font-weight: 700;
-}
-
-.skills-cat-values {
-  display: inline;
+  text-align: start;
+  line-height: 1.7;
+  overflow-wrap: break-word;
 }
 
 .text-sm-compact {
   font-size: 0.8125rem;
+}
+
+/* Control bar layout & bilingual toggle for CV */
+.flex-gap-3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.cv-back-link {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+}
+
+.cv-back-link:hover {
+  color: var(--secondary);
+  background: var(--bg-accent);
+}
+
+.lang-toggle {
+  height: 36px;
+  min-width: 66px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-accent);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  font: 600 0.75rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.lang-toggle:hover {
+  border-color: var(--secondary);
+  background: white;
+}
+
+.lang-toggle .lang-opt.active {
+  color: var(--secondary);
+  font-weight: 700;
+}
+
+.lang-toggle .lang-sep {
+  opacity: 0.45;
+}
+
+.fill-white {
+  fill: white;
+}
+
+.font-300 {
+  font-weight: 300;
+}
+
+.color-light {
+  color: var(--text-light);
+  margin: 0 0.25rem;
+}
+
+.no-margin-bottom {
+  margin-bottom: 0;
+}
+
+/* Thai typography */
+html[lang="th"] .summary-text {
+  line-height: 1.6;
+  font-size: 0.85rem;
+}
+
+html[lang="th"] .exp-bullets li {
+  line-height: 1.6;
+  font-size: 0.8125rem;
+}
+
+html[lang="th"] .section-title {
+  letter-spacing: 0;
+  font-size: 1.05rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 680px) {
+  .control-bar {
+    padding: 0.75rem 1rem;
+  }
+
+  .page {
+    padding: 1.25rem 1rem;
+  }
+
+  .skills-category {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Print Styles */
+@media print {
+  @page {
+    size: A4;
+    margin: 1.2cm 1.4cm;
+  }
+
+  body {
+    background-color: white;
+  }
+
+  .control-bar,
+  .site-version {
+    display: none !important;
+  }
+
+  .page {
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .section-title {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .header,
+  .exp-item,
+  .edu-item,
+  .skills-category,
+  .page-footer {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
