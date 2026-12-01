@@ -13,19 +13,34 @@
 
   // 1. Early Google Tag Manager Setup & Privacy Settings
   // Initializing GA4 arrays and objects without inline scripts.
+  const MEASUREMENT_ID = 'G-2LC6E9M4Q2';
+
+  function isTestEnvironment() {
+    return window.location.pathname.startsWith('/test');
+  }
+
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () {
     window.dataLayer.push(arguments);
   };
 
-  // Only configure tag manager if it hasn't been set up yet
-  if (window.dataLayer.length === 0) {
+  // Configure GA4 idempotently without relying on dataLayer.length === 0
+  const alreadyConfigured = Boolean(window.__klaoGa4Configured) ||
+    window.dataLayer.some(entry => entry && entry[0] === 'config' && entry[1] === MEASUREMENT_ID);
+
+  if (!alreadyConfigured) {
+    window.__klaoGa4Configured = true;
     window.gtag('js', new Date());
-    window.gtag('config', 'G-2LC6E9M4Q2', {
+    const configParams = {
       // Disable advertising features to respect privacy in test environment
       allow_google_signals: false,
       allow_ad_personalization_signals: false
-    });
+    };
+    if (isTestEnvironment()) {
+      configParams.debug_mode = true;
+      configParams.environment = 'test';
+    }
+    window.gtag('config', MEASUREMENT_ID, configParams);
   }
 
   // 2. Telemetry Schema Allowlists
@@ -39,7 +54,8 @@
     'section_view',
     'cv_open',
     'cv_download',
-    'recruiter_role_selected'
+    'recruiter_role_selected',
+    'capability_filter_selected'
   ]);
 
   const ALLOWED_PARAMETERS = new Set([
@@ -69,7 +85,8 @@
     'selected_language',
     'cta_label',
     'role',
-    'selected_role'
+    'selected_role',
+    'filter_domain'
   ]);
 
   // 3. Core Verification & Sanitization Helpers
@@ -135,7 +152,7 @@
     sanitized = sanitized.replace(/<[^>]*>/g, '');
 
     const emailRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
-    const phoneRegex = /(\+?\d{1,4}[-.\s]??)?(\(?\d{3}\)?[-.\s]??\d{3}[-.\s]??\d{4})/g;
+    const phoneRegex = /(?:\+?\d{1,4}[-.\s]?)?(?:\(?\d{2,3}\)?[-.\s]?\d{3}[-.\s]?\d{4})/g;
 
     // Redact email patterns
     sanitized = sanitized.replace(emailRegex, '[REDACTED_EMAIL]');
@@ -229,8 +246,7 @@
    */
   function getCurrentEnvironmentParameters() {
     const params = {};
-    const isTest = window.location.pathname.startsWith('/test');
-    if (isTest) {
+    if (isTestEnvironment()) {
       params.environment = 'test';
       params.debug_mode = true;
     }
@@ -259,13 +275,13 @@
    * @returns {void}
    */
   window.trackAnalyticsEvent = function (eventName, parameters) {
+    const isTest = isTestEnvironment();
     if (typeof window.gtag !== 'function') {
-      const isTest = window.location.pathname.startsWith('/test');
       if (isTest) {
         const devParams = Object.assign(
-          getCurrentEnvironmentParameters(),
           { page_path: window.location.pathname, page_title: document.title },
-          sanitizeAnalyticsParameters(parameters)
+          sanitizeAnalyticsParameters(parameters),
+          getCurrentEnvironmentParameters()
         );
         console.log(`[Analytics Event (gtag offline)] "${eventName}"`, devParams);
       }
@@ -283,11 +299,10 @@
           page_path: window.location.pathname,
           page_title: document.title
         },
-        getCurrentEnvironmentParameters(),
-        sanitizeAnalyticsParameters(parameters)
+        sanitizeAnalyticsParameters(parameters),
+        getCurrentEnvironmentParameters()
       );
 
-      const isTest = window.location.pathname.startsWith('/test');
       if (isTest) {
         console.log(`[Analytics Event] "${eventName}"`, eventParams);
       }
@@ -334,6 +349,12 @@
       const eventName = trackableEl.getAttribute('data-analytics-event');
       if (!eventName) return;
 
+      // Do not fire project_click when collapsing an already-open <details> disclosure
+      if (trackableEl.tagName === 'SUMMARY') {
+        const detailsEl = trackableEl.closest('details');
+        if (detailsEl && detailsEl.open) return;
+      }
+
       const params = collectAnalyticsDataAttributes(trackableEl);
 
       // Special handling for theme_change and language_change (wait for DOM state update)
@@ -373,6 +394,7 @@
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         const id = entry.target.id;
+        if (!id) return;
         const name = entry.target.getAttribute('data-analytics-section') || id;
 
         if (trackedSections.has(id)) {
@@ -417,7 +439,7 @@
    * Detects visits to the Curriculum Vitae section and dispatches attribution metadata.
    */
   function initializeCvTracking() {
-    if (window.location.pathname.includes('/cv/')) {
+    if (/\/cv(?:\/|$)/.test(window.location.pathname)) {
       let linkLocation = 'direct';
       if (document.referrer) {
         try {

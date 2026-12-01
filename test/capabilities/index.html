@@ -7,7 +7,7 @@
 <title>Capabilities, Architecture &amp; Workflows | Thongchan Thananate (Klao) — Test</title>
 <meta name="description" content="Visual showcase of Klao Thananate's capabilities across applied AI, behavioral ML analytics, product launches, and zero-trust architecture, with system diagrams.">
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://www.google-analytics.com; form-action 'none'; frame-src 'none'; upgrade-insecure-requests;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'none'; frame-src 'none'; upgrade-insecure-requests;">
 <link rel="icon" href="../../assets/img/favicon/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/portfolio.css"><script src="../js/analytics.js"></script><script type="module" src="../js/capabilities.js"></script>
 </head><body>
@@ -70,17 +70,17 @@
     </div>
 
     <div class="role-switch" role="group" aria-label="Filter capabilities by domain" data-i18n-aria-label="filter_aria">
-      <button type="button" data-domain="all" aria-pressed="true" data-i18n="filter_all" data-analytics-event="recruiter_role_selected" data-analytics-param-role="all">All capabilities</button>
-      <button type="button" data-domain="ai" aria-pressed="false" data-i18n="filter_ai" data-analytics-event="recruiter_role_selected" data-analytics-param-role="ai">Applied AI &amp; RAG</button>
-      <button type="button" data-domain="analytics" aria-pressed="false" data-i18n="filter_analytics" data-analytics-event="recruiter_role_selected" data-analytics-param-role="analytics">Data &amp; ML Analytics</button>
-      <button type="button" data-domain="launch" aria-pressed="false" data-i18n="filter_launch" data-analytics-event="recruiter_role_selected" data-analytics-param-role="launch">Product &amp; Launch</button>
-      <button type="button" data-domain="architecture" aria-pressed="false" data-i18n="filter_arch" data-analytics-event="recruiter_role_selected" data-analytics-param-role="architecture">Cloud &amp; Zero-Trust</button>
+      <button type="button" data-domain="all" aria-pressed="true" data-i18n="filter_all" data-analytics-event="capability_filter_selected" data-analytics-param-filter-domain="all" data-analytics-param-control-location="capabilities_showcase">All capabilities</button>
+      <button type="button" data-domain="ai" aria-pressed="false" data-i18n="filter_ai" data-analytics-event="capability_filter_selected" data-analytics-param-filter-domain="ai" data-analytics-param-control-location="capabilities_showcase">Applied AI &amp; RAG</button>
+      <button type="button" data-domain="analytics" aria-pressed="false" data-i18n="filter_analytics" data-analytics-event="capability_filter_selected" data-analytics-param-filter-domain="analytics" data-analytics-param-control-location="capabilities_showcase">Data &amp; ML Analytics</button>
+      <button type="button" data-domain="launch" aria-pressed="false" data-i18n="filter_launch" data-analytics-event="capability_filter_selected" data-analytics-param-filter-domain="launch" data-analytics-param-control-location="capabilities_showcase">Product &amp; Launch</button>
+      <button type="button" data-domain="architecture" aria-pressed="false" data-i18n="filter_arch" data-analytics-event="capability_filter_selected" data-analytics-param-filter-domain="architecture" data-analytics-param-control-location="capabilities_showcase">Cloud &amp; Zero-Trust</button>
     </div>
     <p class="role-description" id="domain-description" aria-live="polite">Showing all 4 capability pillars with visual previews, deliverables, and system workflow diagrams.</p>
 
     <div class="showcase-list">
       <!-- CAPABILITY 01: APPLIED AI & RAG -->
-      <article class="showcase-card" id="cap-ai" data-capability-domain="ai">
+      <article class="showcase-card" id="cap-ai" data-capability-domain="ai" data-analytics-section="Applied AI &amp; RAG">
         <div class="showcase-header">
           <div class="showcase-title-group">
             <div class="showcase-meta">
@@ -180,7 +180,7 @@
       </article>
 
       <!-- CAPABILITY 02: DATA & ML ANALYTICS -->
-      <article class="showcase-card" id="cap-analytics" data-capability-domain="analytics">
+      <article class="showcase-card" id="cap-analytics" data-capability-domain="analytics" data-analytics-section="Data &amp; ML Analytics">
         <div class="showcase-header">
           <div class="showcase-title-group">
             <div class="showcase-meta">
@@ -280,7 +280,7 @@
       </article>
 
       <!-- CAPABILITY 03: PRODUCT LAUNCH, LOCALIZATION & PAYMENT INTEGRATION -->
-      <article class="showcase-card" id="cap-launch" data-capability-domain="launch">
+      <article class="showcase-card" id="cap-launch" data-capability-domain="launch" data-analytics-section="Product Launch &amp; Payments">
         <div class="showcase-header">
           <div class="showcase-title-group">
             <div class="showcase-meta">
@@ -380,7 +380,7 @@
       </article>
 
       <!-- CAPABILITY 04: CLOUD INFRASTRUCTURE & ZERO-TRUST ARCHITECTURE -->
-      <article class="showcase-card" id="cap-architecture" data-capability-domain="architecture">
+      <article class="showcase-card" id="cap-architecture" data-capability-domain="architecture" data-analytics-section="Cloud &amp; Zero-Trust">
         <div class="showcase-header">
           <div class="showcase-title-group">
             <div class="showcase-meta">

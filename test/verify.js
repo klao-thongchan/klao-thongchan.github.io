@@ -684,6 +684,113 @@ async function auditPhase4Decommissioning() {
     errors++;
   }
 
+  // 12. Google Analytics 4 (GA4) Staging Audit
+  try {
+    console.log('[GA4 Audit] Auditing Google Analytics 4 configuration, CSP, and DOM attributes...');
+    const analyticsJsPath = path.join(BASE_DIR, 'js/analytics.js');
+    const analyticsContent = fs.readFileSync(analyticsJsPath, 'utf8');
+
+    const extractAllowlist = setName => {
+      const setMatch = new RegExp(`const\\s+${setName}\\s*=\\s*new\\s+Set\\(\\[([\\s\\S]*?)\\]\\);`).exec(analyticsContent);
+      if (!setMatch) {
+        throw new Error(`Missing ${setName} definition in js/analytics.js`);
+      }
+      const items = new Set();
+      const itemRegex = /'([^']+)'/g;
+      let m;
+      while ((m = itemRegex.exec(setMatch[1])) !== null) {
+        items.add(m[1]);
+      }
+      return items;
+    };
+
+    const allowedEvents = extractAllowlist('ALLOWED_EVENTS');
+    const allowedParams = extractAllowlist('ALLOWED_PARAMETERS');
+
+    // A. Verify test/js/analytics.js enforces test isolation & debug_mode in both config and events
+    if (!analyticsContent.includes("configParams.debug_mode = true") ||
+        !analyticsContent.includes("configParams.environment = 'test'") ||
+        !analyticsContent.includes("params.environment = 'test'") ||
+        !analyticsContent.includes("params.debug_mode = true")) {
+      console.error('[GA4 Error] js/analytics.js must set debug_mode = true and environment = "test" in both gtag config and event parameters.');
+      errors++;
+    } else {
+      console.log('[OK] Verified: js/analytics.js enforces test isolation (environment="test", debug_mode=true).');
+    }
+
+    // B. Verify tracked pages load gtag.js & analytics.js exactly once and allow GA4 endpoints in CSP
+    const trackedPages = [INDEX_HTML, CAPABILITIES_INDEX_HTML, CV_INDEX_HTML];
+    const emailPattern = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/;
+    const phonePattern = /(?:\+?\d{1,4}[-.\s]?)?(?:\(?\d{2,3}\)?[-.\s]?\d{3}[-.\s]?\d{4})/;
+    let totalEventsAudited = 0;
+    let totalParamsAudited = 0;
+
+    for (const htmlFile of trackedPages) {
+      const html = fs.readFileSync(htmlFile, 'utf8');
+      const rel = path.relative(BASE_DIR, htmlFile);
+
+      const gtagMatches = html.match(/https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-2LC6E9M4Q2/g) || [];
+      if (gtagMatches.length !== 1) {
+        console.error(`[GA4 Error] Expected exactly 1 gtag.js loader in ${rel}, found ${gtagMatches.length}.`);
+        errors++;
+      }
+
+      const analyticsScriptMatches = html.match(/<script\b[^>]*src=["'][^"']*js\/analytics\.js["'][^>]*>/g) || [];
+      if (analyticsScriptMatches.length !== 1) {
+        console.error(`[GA4 Error] Expected exactly 1 analytics.js script tag in ${rel}, found ${analyticsScriptMatches.length}.`);
+        errors++;
+      }
+
+      for (const cspHost of ['https://www.googletagmanager.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com']) {
+        if (!html.includes(cspHost)) {
+          console.error(`[GA4 Error] CSP in ${rel} is missing required GA4 host "${cspHost}".`);
+          errors++;
+        }
+      }
+
+      // C. Validate all data-analytics-event and data-analytics-param-* attributes against allowlists and PII checks
+      const eventAttrRegex = /data-analytics-event=["']([^"']+)["']/g;
+      let evMatch;
+      while ((evMatch = eventAttrRegex.exec(html)) !== null) {
+        totalEventsAudited++;
+        if (!allowedEvents.has(evMatch[1])) {
+          console.error(`[GA4 Error] Disallowed data-analytics-event="${evMatch[1]}" in ${rel}.`);
+          errors++;
+        }
+      }
+
+      const paramAttrRegex = /data-analytics-param-([a-z0-9-]+)=["']([^"']*)["']/g;
+      let pMatch;
+      while ((pMatch = paramAttrRegex.exec(html)) !== null) {
+        totalParamsAudited++;
+        const paramKey = pMatch[1].replace(/-/g, '_');
+        const paramVal = pMatch[2];
+        if (!allowedParams.has(paramKey)) {
+          console.error(`[GA4 Error] Disallowed data-analytics-param-${pMatch[1]} ("${paramKey}") in ${rel}.`);
+          errors++;
+        }
+        if (emailPattern.test(paramVal) || phonePattern.test(paramVal)) {
+          console.error(`[GA4 Error] Potential PII detected in data-analytics-param-${pMatch[1]}="${paramVal}" in ${rel}.`);
+          errors++;
+        }
+      }
+    }
+
+    // D. Verify test/404.html loads neither gtag.js nor analytics.js
+    const notFoundHtml = fs.readFileSync(NOT_FOUND_HTML, 'utf8');
+    if (notFoundHtml.includes('googletagmanager.com') || notFoundHtml.includes('analytics.js')) {
+      console.error('[GA4 Error] test/404.html must remain zero-script and must not load gtag.js or analytics.js.');
+      errors++;
+    } else {
+      console.log('[OK] Verified: test/404.html remains zero-script with no GA4 loaders.');
+    }
+
+    console.log(`[OK] Verified: ${trackedPages.length} tracked pages, ${totalEventsAudited} event attributes, and ${totalParamsAudited} parameter attributes pass GA4 schema, CSP, and PII checks.`);
+  } catch (err) {
+    console.error('[GA4 Error] Failed Google Analytics staging audit:', err);
+    errors++;
+  }
+
   // Summary
   if (errors > 0) {
     console.error(`\n[Verification] FAILED with ${errors} error(s). Please review logs.`);
