@@ -582,7 +582,7 @@ export const TRANSLATIONS = {
     },
 
     cv: {
-      ctrl_title: '📄 <strong>เรซูเม่ ธงฉาน ธนเนตร (CV)</strong> (รูปแบบมาตรฐาน A4 จำนวน 2 หน้าสำหรับสั่งพิมพ์)',
+      ctrl_title: '📄 <strong>เรซูเม่ ธงฉาน ธนเนตร (CV)</strong> (รูปแบบมาตรฐาน A4 สำหรับสั่งพิมพ์)',
       ctrl_back: '← กลับสู่หน้าหลัก',
       ctrl_print_label: 'พิมพ์ / บันทึกเป็น PDF',
       header_location: 'กรุงเทพฯ, ประเทศไทย',
@@ -646,9 +646,7 @@ export const TRANSLATIONS = {
       gd_date: 'ธ.ค. 2008–ม.ค. 2010',
       gd_b1: 'ผลิตสื่อกราฟิกดิจิทัล วิดีโอ สื่อแคมเปญการตลาด และงานอาร์ตเวิร์กสำหรับเว็บไซต์ อีเมล โซเชียลมีเดีย เสื้อผ้า และสินค้าที่ระลึก',
 
-      p1_footer_right: 'หน้า 1 จาก 2',
-
-      // Page 2
+      // Advisory & Research
       sec_adv_title: 'งานที่ปรึกษาและงานวิจัยอิสระ (Independent Advisory &amp; Research)',
       res_role: 'การพัฒนาวิชาชีพและงานวิจัยอิสระ (Professional Development &amp; Independent Research)',
       res_date: 'ม.ค. 2026–ปัจจุบัน',
@@ -693,8 +691,7 @@ export const TRANSLATIONS = {
       sk_val_7: 'P&amp;L forecasting, การจัดสรรงบประมาณ, financial modeling, valuation, การวิเคราะห์รายได้และ LTV',
 
       sec_lang_title: 'ภาษา (Languages)',
-      lang_summary: '<strong>ภาษาไทย</strong> — ภาษาแม่ (Native) &nbsp;|&nbsp; <strong>ภาษาอังกฤษ</strong> — ใช้ทำงานได้อย่างคล่องแคล่ว (Professional working proficiency), TOEIC 865 (ก.ย. 2014) &nbsp;|&nbsp; <strong>ภาษาญี่ปุ่น</strong> — ระดับพื้นฐาน (Elementary proficiency)',
-      p2_footer_right: 'หน้า 2 จาก 2'
+      lang_summary: '<strong>ภาษาไทย</strong> — ภาษาแม่ (Native) &nbsp;|&nbsp; <strong>ภาษาอังกฤษ</strong> — ใช้ทำงานได้อย่างคล่องแคล่ว (Professional working proficiency), TOEIC 865 (ก.ย. 2014) &nbsp;|&nbsp; <strong>ภาษาญี่ปุ่น</strong> — ระดับพื้นฐาน (Elementary proficiency)'
     }
   }
 };
