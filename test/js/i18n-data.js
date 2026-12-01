@@ -76,7 +76,7 @@ export const TRANSLATIONS = {
       nav_overview: 'ภาพรวม',
       nav_projects: 'ผลงานเด่น',
       nav_experience: 'ประสบการณ์',
-      nav_capabilities: 'Capabilities &amp; Diagrams',
+      nav_capabilities: 'Portfolio ↗',
       cta_view_cv: 'ดู CV ↗',
       footer_back_top: 'กลับขึ้นด้านบน ↑'
     },

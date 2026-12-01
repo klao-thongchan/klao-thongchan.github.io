@@ -59,5 +59,70 @@ function openLinkedProject() {
 window.addEventListener('hashchange', openLinkedProject);
 openLinkedProject();
 
+// Scrollspy: highlight header link matching the section currently in view.
+function initScrollSpy() {
+  const spyLinks = [...document.querySelectorAll('.site-header nav a[href^="#"]')];
+  if (!spyLinks.length) return;
+
+  const sections = spyLinks
+    .map(link => document.getElementById(link.getAttribute('href').slice(1)))
+    .filter(Boolean);
+  if (!sections.length) return;
+
+  const supportsScrollTargetGroup = typeof CSS !== 'undefined' && CSS.supports('scroll-target-group: auto');
+
+  if (supportsScrollTargetGroup) {
+    const syncAriaCurrent = () => {
+      const currentLink = document.querySelector('.site-header nav a:target-current') || spyLinks[0];
+      spyLinks.forEach(link => {
+        link.setAttribute('aria-current', link === currentLink ? 'true' : 'false');
+      });
+    };
+    syncAriaCurrent();
+    document.addEventListener('scrollend', syncAriaCurrent);
+    window.addEventListener('hashchange', syncAriaCurrent);
+    return;
+  }
+
+  const setActiveLink = activeId => {
+    spyLinks.forEach(link => {
+      const isActive = link.getAttribute('href') === `#${activeId}`;
+      link.classList.toggle('target-current', isActive);
+      link.setAttribute('aria-current', isActive ? 'true' : 'false');
+    });
+  };
+
+  const resolveInitialSection = () => {
+    const hashId = location.hash.slice(1);
+    if (sections.some(section => section.id === hashId)) return hashId;
+    const threshold = window.innerHeight * 0.35;
+    let activeId = sections[0].id;
+    sections.forEach(section => {
+      if (section.getBoundingClientRect().top <= threshold) activeId = section.id;
+    });
+    return activeId;
+  };
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) setActiveLink(entry.target.id);
+    });
+  }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
+
+  sections.forEach(section => observer.observe(section));
+  spyLinks.forEach(link => {
+    link.addEventListener('click', () => setActiveLink(link.getAttribute('href').slice(1)));
+  });
+  window.addEventListener('hashchange', () => {
+    const hashId = location.hash.slice(1);
+    if (sections.some(section => section.id === hashId)) setActiveLink(hashId);
+  });
+  window.addEventListener('scroll', () => {
+    if (window.scrollY <= 10) setActiveLink(sections[0].id);
+  }, { passive: true });
+  setActiveLink(resolveInitialSection());
+}
+initScrollSpy();
+
 // Optional decoration loads independently of the portfolio controls.
 import('./cursor-field.js').then(({ initCursorField }) => initCursorField()).catch(() => {});
