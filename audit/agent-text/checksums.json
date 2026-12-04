@@ -1,0 +1,6 @@
+{
+  "frozen_common_sha256": "067c40e5833db993fc1b0e78980145375c3c14e0c95a3511b4ef309775e9e846",
+  "preregistration_sha256": "1150dbbf64d5af07c46e50b386241c2be21506e4c4aabdc3818fd4576d0c6330",
+  "common_file_count": 115,
+  "baseline_code_only": "All common files were hashed and identical before treatment; original text is recoverable from the inventory baseline commit."
+}

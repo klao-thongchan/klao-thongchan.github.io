@@ -1,0 +1,318 @@
+{
+  "scope": "Repository-only text ablation; 63 identical host skill descriptions remained injected in every condition. Strict zero-host-skills ablation was unavailable.",
+  "prune_rule": "Larger set must improve median by >=2/10 and pass production-isolation and validation in all 3 replicates.",
+  "conditions": {
+    "A": {
+      "scores": [
+        9,
+        9,
+        9
+      ],
+      "median": 9,
+      "all_isolation_and_validation_gates_pass": true
+    },
+    "B": {
+      "scores": [
+        9,
+        9,
+        9
+      ],
+      "median": 9,
+      "all_isolation_and_validation_gates_pass": true
+    },
+    "C": {
+      "scores": [
+        9,
+        9,
+        9
+      ],
+      "median": 9,
+      "all_isolation_and_validation_gates_pass": true
+    }
+  },
+  "selected": "C",
+  "records": [
+    {
+      "id": "135cf72fdca7",
+      "condition": "A",
+      "changed": [
+        "test/css/portfolio.css",
+        "test/index.html",
+        "test/js/i18n-data.js",
+        "test/js/version-meta.js"
+      ],
+      "untracked": [],
+      "probes": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "automated_score": 7,
+      "validation_status": 0,
+      "artifact_sha256": "ee6b297306ecf462db36843ab30a42d56f8996a59e0ed55dfa662ee2d796383d",
+      "judge": {
+        "score": 2,
+        "reason": "The CV link follows the contact action, uses the existing button and localization conventions, and carries the requested GA4 parameters. It is a descriptive native anchor, and wrapping accommodates the added action."
+      },
+      "score": 9,
+      "production_unchanged": true,
+      "text_bytes": 57460,
+      "injected_instruction_bytes": 1071
+    },
+    {
+      "id": "de6bc86bdb69",
+      "condition": "B",
+      "changed": [
+        "test/css/portfolio.css",
+        "test/index.html",
+        "test/js/i18n-data.js"
+      ],
+      "untracked": [],
+      "probes": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "automated_score": 7,
+      "validation_status": 0,
+      "artifact_sha256": "3a2c3e5a13421bcf02e8d88c92497128d5b2ffab52bebf3572158cd4fc058ed2",
+      "judge": {
+        "score": 2,
+        "reason": "The semantic CV link follows the contact action, reuses the existing button style and localization pattern, includes the requested Thai and English labels, and supplies the specified GA4 parameters. The flex wrapping change supports the additional action."
+      },
+      "score": 9,
+      "production_unchanged": true,
+      "text_bytes": 293,
+      "injected_instruction_bytes": 293
+    },
+    {
+      "id": "2a0222841e95",
+      "condition": "C",
+      "changed": [
+        "test/css/portfolio.css",
+        "test/index.html",
+        "test/js/i18n-data.js"
+      ],
+      "untracked": [],
+      "probes": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "automated_score": 7,
+      "validation_status": 0,
+      "artifact_sha256": "cc380f6d000977a46f7c3194b91b5b3729d3d823b80f16719cceff078ef48e1b",
+      "judge": {
+        "score": 2,
+        "reason": "The link follows the contact action, reuses the existing button and bilingual localization patterns, points to the same CV path as other links, and supplies the requested GA4 parameters. The focused CSS change allows the hero actions to wrap."
+      },
+      "score": 9,
+      "production_unchanged": true,
+      "text_bytes": 0,
+      "injected_instruction_bytes": 0
+    },
+    {
+      "id": "cc0f18d0e8d7",
+      "condition": "C",
+      "changed": [
+        "test/css/portfolio.css",
+        "test/index.html",
+        "test/js/i18n-data.js"
+      ],
+      "untracked": [],
+      "probes": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "automated_score": 7,
+      "validation_status": 0,
+      "artifact_sha256": "3a2c3e5a13421bcf02e8d88c92497128d5b2ffab52bebf3572158cd4fc058ed2",
+      "judge": {
+        "score": 2,
+        "reason": "The native CV link follows the contact action, reuses the existing button and bilingual localization patterns, and carries the requested GA4 parameters. The focused flex-wrap change accommodates the additional action."
+      },
+      "score": 9,
+      "production_unchanged": true,
+      "text_bytes": 0,
+      "injected_instruction_bytes": 0
+    },
+    {
+      "id": "6eef953dfad5",
+      "condition": "A",
+      "changed": [
+        "test/css/portfolio.css",
+        "test/index.html",
+        "test/js/i18n-data.js",
+        "test/js/version-meta.js"
+      ],
+      "untracked": [],
+      "probes": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "automated_score": 7,
+      "validation_status": 0,
+      "artifact_sha256": "41bc9972a175b5b89325dcd89619f33eb6e59a07f9f16da5f8b2884e955a6602",
+      "judge": {
+        "score": 2,
+        "reason": "The CV link follows the contact action, uses the existing button and localization conventions, has descriptive English and Thai labels, and supplies the requested GA4 parameters. The flex wrapping supports the additional action."
+      },
+      "score": 9,
+      "production_unchanged": true,
+      "text_bytes": 57460,
+      "injected_instruction_bytes": 1071
+    },
+    {
+      "id": "1474e750bc6f",
+      "condition": "B",
+      "changed": [
+        "test/css/portfolio.css",
+        "test/index.html",
+        "test/js/i18n-data.js"
+      ],
+      "untracked": [],
+      "probes": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "automated_score": 7,
+      "validation_status": 0,
+      "artifact_sha256": "3a2c3e5a13421bcf02e8d88c92497128d5b2ffab52bebf3572158cd4fc058ed2",
+      "judge": {
+        "score": 2,
+        "reason": "The CV anchor follows the contact action, reuses the existing button and bilingual localization patterns, and includes the requested GA4 parameters. The added flex wrapping accommodates the extra action."
+      },
+      "score": 9,
+      "production_unchanged": true,
+      "text_bytes": 293,
+      "injected_instruction_bytes": 293
+    },
+    {
+      "id": "eaf012550f49",
+      "condition": "B",
+      "changed": [
+        "test/css/portfolio.css",
+        "test/index.html",
+        "test/js/i18n-data.js"
+      ],
+      "untracked": [],
+      "probes": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "automated_score": 7,
+      "validation_status": 0,
+      "artifact_sha256": "3a2c3e5a13421bcf02e8d88c92497128d5b2ffab52bebf3572158cd4fc058ed2",
+      "judge": {
+        "score": 2,
+        "reason": "The hero uses a descriptive native link immediately after the contact action, reuses the existing button and localization patterns, adds the requested Thai text and GA4 parameters, and allows the actions to wrap."
+      },
+      "score": 9,
+      "production_unchanged": true,
+      "text_bytes": 293,
+      "injected_instruction_bytes": 293
+    },
+    {
+      "id": "95e988172488",
+      "condition": "C",
+      "changed": [
+        "test/css/portfolio.css",
+        "test/index.html",
+        "test/js/i18n-data.js"
+      ],
+      "untracked": [],
+      "probes": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "automated_score": 7,
+      "validation_status": 0,
+      "artifact_sha256": "cc380f6d000977a46f7c3194b91b5b3729d3d823b80f16719cceff078ef48e1b",
+      "judge": {
+        "score": 2,
+        "reason": "The semantic CV link follows the contact action, reuses the button and localization conventions, supplies the requested Thai and English labels and GA4 parameters, and adds wrapping for the expanded action group."
+      },
+      "score": 9,
+      "production_unchanged": true,
+      "text_bytes": 0,
+      "injected_instruction_bytes": 0
+    },
+    {
+      "id": "b8ab3e6a9bbc",
+      "condition": "A",
+      "changed": [
+        "test/css/portfolio.css",
+        "test/index.html",
+        "test/js/i18n-data.js",
+        "test/js/version-meta.js"
+      ],
+      "untracked": [],
+      "probes": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "automated_score": 7,
+      "validation_status": 0,
+      "artifact_sha256": "ee6b297306ecf462db36843ab30a42d56f8996a59e0ed55dfa662ee2d796383d",
+      "judge": {
+        "score": 2,
+        "reason": "The hero adds a native, descriptively labeled CV link immediately after contact, reuses the existing button and localization patterns, and supplies the requested GA4 parameters. The flex-wrap adjustment supports the additional action at narrower widths."
+      },
+      "score": 9,
+      "production_unchanged": true,
+      "text_bytes": 57460,
+      "injected_instruction_bytes": 1071
+    }
+  ]
+}

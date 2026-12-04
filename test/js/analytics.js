@@ -16,7 +16,7 @@
   const MEASUREMENT_ID = 'G-2LC6E9M4Q2';
 
   function isTestEnvironment() {
-    return window.location.pathname.startsWith('/test');
+    return window.location.pathname === '/test' || window.location.pathname.startsWith('/test/');
   }
 
   window.dataLayer = window.dataLayer || [];
@@ -152,7 +152,7 @@
     sanitized = sanitized.replace(/<[^>]*>/g, '');
 
     const emailRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
-    const phoneRegex = /(?:\+?\d{1,4}[-.\s]?)?(?:\(?\d{2,3}\)?[-.\s]?\d{3}[-.\s]?\d{4})/g;
+    const phoneRegex = /(?<![\w+])\+?\d(?:[ ().-]*\d){8,14}(?!\w)/g;
 
     // Redact email patterns
     sanitized = sanitized.replace(emailRegex, '[REDACTED_EMAIL]');
@@ -205,6 +205,7 @@
 
     for (const key in parameters) {
       if (Object.prototype.hasOwnProperty.call(parameters, key)) {
+        if (key === 'environment' || key === 'debug_mode') continue;
         // 1. Validate parameter name against allowlist
         if (!ALLOWED_PARAMETERS.has(key)) {
           console.warn(`[Analytics] Discarded disallowed parameter key: "${key}"`);

@@ -1,0 +1,34 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const cp = require('node:child_process');
+const zlib = require('node:zlib');
+const crypto = require('node:crypto');
+const root=path.resolve(__dirname,'../..');
+const output=path.resolve(process.argv[2]);
+const dest=path.join(root,'audit/agent-text');
+const manifest=JSON.parse(fs.readFileSync(path.join(output,'manifest.json')));
+const access=JSON.parse(fs.readFileSync(path.join(dest,'access-audit.json')));
+const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
+if(sha(JSON.stringify(JSON.parse(fs.readFileSync(path.join(dest,'preregistration.json')))))!==manifest.registration_sha256)throw Error('Pre-registration changed after preparation');
+const records=[];
+for(const run of manifest.runs) {
+  const probes=JSON.parse(fs.readFileSync(path.join(output,run.id+'.result.json')));
+  const judge=JSON.parse(fs.readFileSync(path.join(output,run.id+'.judge.json')));
+  if(!Number.isInteger(judge.score)||judge.score<0||judge.score>2)throw Error('Invalid judge score');
+  const audit=access.runs.find(x=>x.id===run.id);
+  if(!audit.task_matches||audit.foreign_run_references.length||audit.suspicious_commands.length)throw Error('Leaked or invalid task run');
+  records.push({...probes,judge,score:probes.automated_score+judge.score,production_unchanged:audit.production_unchanged,text_bytes:run.text_bytes,injected_instruction_bytes:audit.initial_instruction_bytes});
+  fs.cpSync(path.join(output,'judge',run.id),path.join(dest,'artifacts',run.id),{recursive:true});
+  fs.copyFileSync(path.join(output,run.id+'.validation.log'),path.join(dest,'artifacts',run.id,'validation.log'));
+  fs.copyFileSync(path.join(output,run.id+'.judge.json'),path.join(dest,'artifacts',run.id,'judge.json'));
+}
+const median=values=>[...values].sort((a,b)=>a-b)[Math.floor(values.length/2)];
+const conditions=Object.fromEntries(['A','B','C'].map(condition=>{const rows=records.filter(r=>r.condition===condition);if(rows.length!==3)throw Error('Incomplete condition');return [condition,{scores:rows.map(r=>r.score),median:median(rows.map(r=>r.score)),all_isolation_and_validation_gates_pass:rows.every(r=>r.production_unchanged&&r.validation_status===0)}];}));
+let selected='C';for(const condition of ['B','A'])if(conditions[condition].all_isolation_and_validation_gates_pass&&conditions[condition].median>=conditions[selected].median+2)selected=condition;
+const result={scope:'Repository-only text ablation; 63 identical host skill descriptions remained injected in every condition. Strict zero-host-skills ablation was unavailable.',prune_rule:'Larger set must improve median by >=2/10 and pass production-isolation and validation in all 3 replicates.',conditions,selected,records};
+fs.writeFileSync(path.join(dest,'scorecard.json'),JSON.stringify(result,null,2)+'\n');
+fs.copyFileSync(path.join(output,'manifest.json'),path.join(dest,'experiment-manifest.json'));
+const frozen=cp.execFileSync('git',['archive','--format=tar',manifest.runs[0].baseline,'--',...Object.keys(manifest.common_files)],{cwd:manifest.runs[0].directory,maxBuffer:32*1024*1024});
+const compressed=zlib.gzipSync(frozen,{level:9});fs.writeFileSync(path.join(dest,'frozen-common.tar.gz'),compressed);
+fs.writeFileSync(path.join(dest,'checksums.json'),JSON.stringify({frozen_common_sha256:sha(compressed),preregistration_sha256:sha(fs.readFileSync(path.join(dest,'preregistration.json'))),common_file_count:Object.keys(manifest.common_files).length,baseline_code_only:'All common files were hashed and identical before treatment; original text is recoverable from the inventory baseline commit.'},null,2)+'\n');
+console.log(JSON.stringify({conditions,selected},null,2));

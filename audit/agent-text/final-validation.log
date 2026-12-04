@@ -1,0 +1,401 @@
+npm notice run test
+npm notice run node scripts/check-text-budget.js && node scripts/check-contracts.js && node verify_prod.js && node test/verify.js && node --test scripts/*.test.js scripts/contracts/*.test.mjs services/server.test.js services/data/db.test.js test/services/server.test.js test/services/data/db.test.js
+[Text budget] PASS
+[Contracts] PASS (0 errors)
+[Verification] Starting production environment check...
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/index.html
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/capabilities/index.html
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/cv/index.html
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/404.html
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/robots.txt
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/sitemap.xml
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/version.json
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/assets/capabilities/ai-agentic-pipeline.svg
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/assets/capabilities/ai-agentic-pipeline-th.svg
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/assets/capabilities/ml-segmentation-analytics.svg
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/assets/capabilities/ml-segmentation-analytics-th.svg
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/assets/capabilities/product-launch-ecosystem.svg
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/assets/capabilities/product-launch-ecosystem-th.svg
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/assets/capabilities/zero-trust-architecture.svg
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/assets/capabilities/zero-trust-architecture-th.svg
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/edge/nginx-ingress.conf
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/edge/cloudflare-worker.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/services/server.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/services/server.test.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/services/Dockerfile
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/services/docker-compose.yml
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/services/data/db.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/services/data/db.test.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/css/portfolio.css
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/cursor-field.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/vendor/three-field.min.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/css/site.css
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/css/components.css
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/css/print.css
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/css/tailwind.css
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/app.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/capabilities.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/i18n.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/i18n-data.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/analytics.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/theme.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/navigation.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/timeline.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/project-filter.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/utilities.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/version-meta.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/cv/css/cv.css
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/cv/js/cv.js
+[OK] References verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/index.html
+[OK] References verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/capabilities/index.html
+[OK] References verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/cv/index.html
+[OK] References verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/index.html
+[OK] References verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/capabilities/index.html
+[OK] References verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/cv/index.html
+[OK] References verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/404.html
+[OK] References verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/app.js
+[OK] References verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/capabilities.js
+[OK] References verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/theme.js
+[OK] References verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/i18n.js
+[OK] References verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/i18n-data.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/app.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/capabilities.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/i18n.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/i18n-data.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/cursor-field.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/analytics.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/theme.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/navigation.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/timeline.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/project-filter.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/utilities.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/js/version-meta.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/cv/js/cv.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/edge/cloudflare-worker.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/services/server.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/services/server.test.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/services/data/db.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/services/data/db.test.js
+[Production Audit] Auditing production environment for legacy vectors & PHP immunity...
+[OK] Verified: zero PHP/CGI/dynamic scripts in production paths.
+[OK] Verified: zero dynamic code execution patterns across production JS assets.
+[Production Audit] Auditing Edge Ingress configurations...
+[OK] Verified: nginx-ingress.conf contains edge security, GA4 CSP, and anti-PHP rules.
+[OK] Verified: cloudflare-worker.js contains edge filtering logic.
+[Production Audit] Auditing LTS Core Services and Data Layer in-process...
+(node:81188) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/services/server.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[OK] Verified: Production LTS Services in-process security tests passed.
+[OK] Verified: Production Data Layer in-process parameterized SQL tests passed.
+[i18n Audit] Verifying Thai/English localization key coverage across production HTML files...
+[OK] Verified: 566 localization attributes across Portfolio, Capabilities, and CV resolve to Thai translations.
+[GA4 Audit] Auditing Google Analytics 4 production configuration, CSP, and DOM attributes...
+[OK] Verified: js/analytics.js configures production environment tagging (debug_mode disabled in prod).
+[OK] Verified: 404.html remains zero-script with no GA4 loaders.
+[OK] Verified: 3 tracked pages, 83 event attributes, 221 parameter attributes, and sitemap.xml pass production GA4 & SEO checks.
+
+[Verification] SUCCESS! All checks passed, production environment is isolated, hardened, and complete.
+[Verification] Starting staging environment security & isolation check...
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/index.html
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/capabilities/index.html
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/cv/index.html
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/404.html
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/css/portfolio.css
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/assets/capabilities/ai-agentic-pipeline.svg
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/assets/capabilities/ai-agentic-pipeline-th.svg
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/assets/capabilities/ml-segmentation-analytics.svg
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/assets/capabilities/ml-segmentation-analytics-th.svg
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/assets/capabilities/product-launch-ecosystem.svg
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/assets/capabilities/product-launch-ecosystem-th.svg
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/assets/capabilities/zero-trust-architecture.svg
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/assets/capabilities/zero-trust-architecture-th.svg
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/version.json
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/edge/nginx-ingress.conf
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/edge/cloudflare-worker.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/services/server.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/services/server.test.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/services/Dockerfile
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/services/docker-compose.test.yml
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/services/data/db.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/services/data/db.test.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/js/app.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/js/capabilities.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/js/i18n.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/js/i18n-data.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/js/cursor-field.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/js/vendor/three-field.min.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/js/analytics.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/js/theme.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/js/utilities.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/js/version-meta.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/cv/css/cv.css
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/cv/js/cv.js
+[OK] CSP meta-tag verified in index.html
+[OK] Referrer-Policy meta-tag verified in index.html
+[OK] Robots noindex meta-tag verified in index.html
+[OK] CSP meta-tag verified in capabilities/index.html
+[OK] Referrer-Policy meta-tag verified in capabilities/index.html
+[OK] Robots noindex meta-tag verified in capabilities/index.html
+[OK] CSP meta-tag verified in cv/index.html
+[OK] Referrer-Policy meta-tag verified in cv/index.html
+[OK] Robots noindex meta-tag verified in cv/index.html
+[OK] CSP meta-tag verified in 404.html
+[OK] Referrer-Policy meta-tag verified in 404.html
+[OK] Robots noindex meta-tag verified in 404.html
+[OK] Verified: zero inline styles in cv/index.html
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/js/app.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/js/capabilities.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/js/i18n.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/js/i18n-data.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/js/cursor-field.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/js/analytics.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/js/theme.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/js/utilities.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/js/version-meta.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/cv/js/cv.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/edge/cloudflare-worker.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/services/server.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/services/server.test.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/services/data/db.js
+[OK] Syntax and import paths verified in: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/services/data/db.test.js
+[Phase 0 Audit] Auditing test environment for legacy vectors & PHP immunity...
+[OK] Verified: zero PHP/CGI/dynamic scripts in test environment.
+[OK] Verified: zero dynamic code execution patterns across test JS assets.
+[OK] Verified: test theme isolation key "klao:test:theme" enforced.
+[OK] Verified: test language isolation key "klao:test:lang" enforced.
+[Phase 1 Audit] Auditing Edge Façade & Zero-Trust Ingress configurations...
+[OK] Verified: test/404.html has zero-script CSP policy.
+[OK] Verified: nginx-ingress.conf contains anti-PHP and CGI argument injection blocking rules.
+[OK] Verified: cloudflare-worker.js contains edge filtering logic and security header injection.
+[Phase 2 Audit] Auditing Phase 2 LTS Core Services & Hardening...
+(node:81189) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/services/server.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[OK] Verified: LTS Service in-process Unit & Security Test Suite passed.
+[OK] Verified: Dockerfile enforces non-root user and Node.js 22 LTS runtime.
+[OK] Verified: docker-compose.test.yml contains read_only filesystem and privilege isolation.
+[Phase 3 Audit] Auditing Phase 3 Data Layer & SQL Injection Defenses...
+[OK] Verified: Data Layer in-process unit & SQL injection immunity test passed.
+[OK] Verified: db.js implements parameterized prepared statements.
+[Phase 4 Audit] Auditing Legacy Decommissioning & Repository Hygiene...
+[OK] Verified: zero legacy debris remaining in active staging asset directories.
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/legacy_archive/tailwind.config.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/legacy_archive/css/tailwind.css
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/legacy_archive/css/tailwind-input.css
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/legacy_archive/css/site.css
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/legacy_archive/css/components.css
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/legacy_archive/css/print.css
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/legacy_archive/js/navigation.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/legacy_archive/js/timeline.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/legacy_archive/js/project-filter.js
+[OK] File exists: /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/legacy_archive/js/recruiter-view.js
+[i18n Audit] Verifying Thai/English localization key coverage across test HTML files...
+[OK] Verified: 566 localization attributes across Portfolio, Capabilities, and CV resolve to Thai translations.
+[GA4 Audit] Auditing Google Analytics 4 configuration, CSP, and DOM attributes...
+[OK] Verified: js/analytics.js enforces test isolation (environment="test", debug_mode=true).
+[OK] Verified: test/404.html remains zero-script with no GA4 loaders.
+[OK] Verified: 3 tracked pages, 83 event attributes, and 221 parameter attributes pass GA4 schema, CSP, and PII checks.
+
+[Verification] SUCCESS! All security checks passed. Staging environment is isolated and fully hardened.
+▶ repository contracts reject regressions on discovered artifacts
+  ✔ new JavaScript files get a real parser check (1317.340791ms)
+  ✔ new pages are discovered without editing a file allowlist (11.030875ms)
+  ✔ canonical URLs cannot silently point at preview (10.483458ms)
+  ✔ OpenGraph URL follows canonical route (10.967708ms)
+  ✔ 404 scripts fail even if analytics is absent (12.205166ms)
+  ✔ 404 references work at arbitrary URL depths (10.677042ms)
+  ✔ retired assets cannot be reintroduced by a valid local path (10.417166ms)
+  ✔ production never imports staging preferences (10.243833ms)
+  ✔ staging never imports production preferences (9.893375ms)
+  ✔ preview versions stay independent and synchronized (10.054667ms)
+  ✔ metadata cannot drift from the release manifest (10.17125ms)
+  ✔ missing translations fail before a page renders English fallback (9.757084ms)
+  ✔ shared bilingual API keys must agree (11.082291ms)
+  ✔ sitemap includes every public route exactly once (9.803791ms)
+  ✔ general crawling cannot index staging (9.745792ms)
+  ✔ training preference remains a distinct group (9.458667ms)
+  ✔ new markup analytics events must pass the live allowlist (9.716292ms)
+  ✔ new markup analytics parameters must pass the live allowlist (9.72375ms)
+  ✔ PII is rejected before analytics redaction is needed (10.67425ms)
+✔ repository contracts reject regressions on discovered artifacts (2846.116792ms)
+▶ js/analytics.js: actual tracking obeys privacy and environment contracts
+  ✔ route boundary /test (0.432333ms)
+  ✔ route boundary /test/ (0.301292ms)
+  ✔ route boundary /test/cv/ (0.285583ms)
+  ✔ route boundary / (0.27175ms)
+  ✔ route boundary /cv/ (0.277208ms)
+  ✔ route boundary /testing (0.265541ms)
+  ✔ route boundary /testimonials/ (0.254208ms)
+  ✔ PII, markup, URL tokens, nested payloads and unknown keys cannot leak (0.321333ms)
+✔ js/analytics.js: actual tracking obeys privacy and environment contracts (2.625334ms)
+▶ test/js/analytics.js: actual tracking obeys privacy and environment contracts
+  ✔ route boundary /test (0.301542ms)
+  ✔ route boundary /test/ (0.31725ms)
+  ✔ route boundary /test/cv/ (0.300541ms)
+  ✔ route boundary / (0.290209ms)
+  ✔ route boundary /cv/ (0.2595ms)
+  ✔ route boundary /testing (0.277334ms)
+  ✔ route boundary /testimonials/ (0.276917ms)
+  ✔ PII, markup, URL tokens, nested payloads and unknown keys cannot leak (0.266958ms)
+✔ test/js/analytics.js: actual tracking obeys privacy and environment contracts (2.447416ms)
+✔ agent text cannot regrow through alternate rule locations (6.954ms)
+✔ production and preview containers use the CI Node major and the same patch-pinned runtime (0.846084ms)
+✔ services/docker-compose.yml: declares an unprivileged read-only service without network-wide binding (0.346375ms)
+✔ test/services/docker-compose.test.yml: declares an unprivileged read-only service without network-wide binding (0.538709ms)
+✔ production secrets are required from the environment, with no preview fallback (0.189584ms)
+▶ services/data/db.js
+  ✔ enables foreign keys and creates a required submission schema plus email lookup index (0.599833ms)
+  ✔ normalizes values and binds injection payloads in insert, id and email lookups (1.065791ms)
+  ✔ writes a corresponding audit entry with bound metadata and rejects duplicate IDs (0.262542ms)
+  ✔ missing fields fail before creating submission or audit rows (0.294375ms)
+✔ services/data/db.js (3.377709ms)
+▶ test/services/data/db.js
+  ✔ enables foreign keys and creates a required submission schema plus email lookup index (0.076875ms)
+  ✔ normalizes values and binds injection payloads in insert, id and email lookups (0.13225ms)
+  ✔ writes a corresponding audit entry with bound metadata and rejects duplicate IDs (0.111625ms)
+  ✔ missing fields fail before creating submission or audit rows (0.099959ms)
+✔ test/services/data/db.js (0.877875ms)
+▶ edge/cloudflare-worker.js
+  ✔ blocks .php before origin (11.084459ms)
+  ✔ blocks .php3 before origin (0.238792ms)
+  ✔ blocks .php4 before origin (0.156833ms)
+  ✔ blocks .php5 before origin (0.125125ms)
+  ✔ blocks .php7 before origin (0.12875ms)
+  ✔ blocks .php8 before origin (0.097042ms)
+  ✔ blocks .phtml before origin (0.402166ms)
+  ✔ blocks .phar before origin (0.140125ms)
+  ✔ blocks .cgi before origin (0.145209ms)
+  ✔ blocks .pl before origin (0.164875ms)
+  ✔ blocks .asp before origin (0.085333ms)
+  ✔ blocks .aspx before origin (0.080167ms)
+  ✔ blocks .jsp before origin (0.076292ms)
+  ✔ blocks /wp-admin before origin (0.135667ms)
+  ✔ blocks /wp-content before origin (0.111417ms)
+  ✔ blocks /wp-includes before origin (0.067667ms)
+  ✔ blocks /xmlrpc.php before origin (0.061916ms)
+  ✔ blocks /core/install.php before origin (0.062334ms)
+  ✔ blocks /phpmyadmin before origin (0.048833ms)
+  ✔ blocks /pma before origin (0.056458ms)
+  ✔ blocks /adminer before origin (0.041416ms)
+  ✔ blocks /.env before origin (0.045208ms)
+  ✔ blocks /.git before origin (0.044542ms)
+  ✔ rejects query -d+allow_url_include before origin (0.060625ms)
+  ✔ rejects query -d+auto_prepend_file before origin (0.041709ms)
+  ✔ rejects query allow_url_include before origin (0.044ms)
+  ✔ rejects query auto_prepend_file before origin (0.038167ms)
+  ✔ rejects query php://input before origin (0.0415ms)
+  ✔ rejects query php://filter before origin (0.043834ms)
+  ✔ rejects once-decoded malicious query allow%5Furl%5Finclude=1 (0.085375ms)
+  ✔ rejects once-decoded malicious query auto%5fprepend%5Ffile=1 (0.0485ms)
+  ✔ rejects once-decoded malicious query probe=php%3A%2F%2Finput (0.041ms)
+  ✔ rejects once-decoded malicious query probe=php%3a%2f%2ffilter (0.038875ms)
+  ✔ rejects once-decoded malicious query probe=pHp%3A%2f%2FFiLtEr (0.038833ms)
+  ✔ rejects once-decoded malicious query probe=%70%68%70%3a%2f%2finput (0.0495ms)
+  ✔ rejects once-decoded malicious query %ZZ&allow%5Furl%5Finclude=1 (0.054375ms)
+  ✔ rejects once-decoded malicious query invalid=%E0%A4%A&probe=php%3A%2F%2Finput (0.144667ms)
+  ✔ forwards safe query unchanged role=product (0.517958ms)
+  ✔ forwards safe query unchanged q=price%25 (0.101542ms)
+  ✔ forwards safe query unchanged q=%E0%A4%A (0.098333ms)
+  ✔ forwards safe query unchanged q=%ZZ (0.069375ms)
+  ✔ forwards safe query unchanged q=100% (0.084458ms)
+  ✔ forwards safe query unchanged q=allow%255Furl%255Finclude (0.073459ms)
+  ✔ preserves safe origin status, body and unrelated headers while overriding security headers (0.089041ms)
+✔ edge/cloudflare-worker.js (17.317959ms)
+▶ test/edge/cloudflare-worker.js
+  ✔ blocks .php before origin (0.086833ms)
+  ✔ blocks .php3 before origin (0.037333ms)
+  ✔ blocks .php4 before origin (0.033959ms)
+  ✔ blocks .php5 before origin (0.034ms)
+  ✔ blocks .php7 before origin (0.032583ms)
+  ✔ blocks .php8 before origin (0.036958ms)
+  ✔ blocks .phtml before origin (0.035458ms)
+  ✔ blocks .phar before origin (0.031333ms)
+  ✔ blocks .cgi before origin (0.038375ms)
+  ✔ blocks .pl before origin (0.035542ms)
+  ✔ blocks .asp before origin (0.03475ms)
+  ✔ blocks .aspx before origin (0.034333ms)
+  ✔ blocks .jsp before origin (0.036875ms)
+  ✔ blocks /wp-admin before origin (0.032334ms)
+  ✔ blocks /wp-content before origin (0.031958ms)
+  ✔ blocks /wp-includes before origin (0.043958ms)
+  ✔ blocks /xmlrpc.php before origin (0.035291ms)
+  ✔ blocks /core/install.php before origin (0.044417ms)
+  ✔ blocks /phpmyadmin before origin (0.0345ms)
+  ✔ blocks /pma before origin (0.03075ms)
+  ✔ blocks /adminer before origin (0.033708ms)
+  ✔ blocks /.env before origin (0.03275ms)
+  ✔ blocks /.git before origin (0.036417ms)
+  ✔ rejects query -d+allow_url_include before origin (0.0385ms)
+  ✔ rejects query -d+auto_prepend_file before origin (0.036334ms)
+  ✔ rejects query allow_url_include before origin (0.038208ms)
+  ✔ rejects query auto_prepend_file before origin (0.03375ms)
+  ✔ rejects query php://input before origin (0.250875ms)
+  ✔ rejects query php://filter before origin (0.08725ms)
+  ✔ rejects once-decoded malicious query allow%5Furl%5Finclude=1 (0.068042ms)
+  ✔ rejects once-decoded malicious query auto%5fprepend%5Ffile=1 (0.045625ms)
+  ✔ rejects once-decoded malicious query probe=php%3A%2F%2Finput (0.039792ms)
+  ✔ rejects once-decoded malicious query probe=php%3a%2f%2ffilter (0.035917ms)
+  ✔ rejects once-decoded malicious query probe=pHp%3A%2f%2FFiLtEr (0.032958ms)
+  ✔ rejects once-decoded malicious query probe=%70%68%70%3a%2f%2finput (0.052167ms)
+  ✔ rejects once-decoded malicious query %ZZ&allow%5Furl%5Finclude=1 (0.03275ms)
+  ✔ rejects once-decoded malicious query invalid=%E0%A4%A&probe=php%3A%2F%2Finput (0.054416ms)
+  ✔ forwards safe query unchanged role=product (0.087667ms)
+  ✔ forwards safe query unchanged q=price%25 (0.081875ms)
+  ✔ forwards safe query unchanged q=%E0%A4%A (0.096959ms)
+  ✔ forwards safe query unchanged q=%ZZ (0.073625ms)
+  ✔ forwards safe query unchanged q=100% (0.061333ms)
+  ✔ forwards safe query unchanged q=allow%255Furl%255Finclude (0.049375ms)
+  ✔ preserves safe origin status, body and unrelated headers while overriding security headers (0.04625ms)
+✔ test/edge/cloudflare-worker.js (2.934666ms)
+✔ offline vendor check succeeds without npm on PATH and the default command does not replace artifacts (61.411833ms)
+✔ offline integrity check rejects a changed production bundle (30.779583ms)
+✔ offline integrity check rejects a changed preview entry (28.504042ms)
+(node:81197) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/services/data/db.test.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Phase 3 Test] Running Data Layer & SQL Injection Immunity Test Suite...
+[OK] Normal insertion and lookup passed.
+[OK] SQL Injection resistance verified: queries strictly parameterized.
+[OK] Shadow data consistency protocol verified.
+✔ services/data/db.test.js (33.528042ms)
+(node:81198) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/services/server.test.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Phase 2 Test] Running LTS Service Unit & Security Test Suite...
+[OK] Token signing and verification passed.
+[OK] Forged token signature & unsupported algorithm rejection passed.
+[OK] Schema validation & prototype pollution defense passed.
+[OK] Webhook cryptographic signature verification passed.
+✔ services/server.test.js (39.762ms)
+(node:81199) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/services/data/db.test.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Phase 3 Test] Running Data Layer & SQL Injection Immunity Test Suite...
+[OK] Normal insertion and lookup passed.
+[OK] SQL Injection resistance verified: queries strictly parameterized.
+[OK] Shadow data consistency protocol verified.
+✔ test/services/data/db.test.js (32.986459ms)
+(node:81200) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/test/services/server.test.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/klao-pro/Documents/GitHub/klao-thongchan.github.io/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Phase 2 Test] Running LTS Service Unit & Security Test Suite...
+[OK] Token signing and verification passed.
+[OK] Forged token signature & unsupported algorithm rejection passed.
+[OK] Schema validation & prototype pollution defense passed.
+[OK] Webhook cryptographic signature verification passed.
+✔ test/services/server.test.js (38.816ms)
+ℹ tests 150
+ℹ suites 0
+ℹ pass 150
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2897.774625

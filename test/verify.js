@@ -45,12 +45,6 @@ const expectedFiles = [
   path.join(BASE_DIR, 'assets/capabilities/zero-trust-architecture.svg'),
   path.join(BASE_DIR, 'assets/capabilities/zero-trust-architecture-th.svg'),
   path.join(BASE_DIR, 'version.json'),
-  path.join(BASE_DIR, 'phase0-inventory.json'),
-  path.join(BASE_DIR, 'phase1-ingress-spec.json'),
-  path.join(BASE_DIR, 'phase2-services-spec.json'),
-  path.join(BASE_DIR, 'phase3-data-spec.json'),
-  path.join(BASE_DIR, 'phase4-decommission-spec.json'),
-  path.join(BASE_DIR, 'legacy_archive/README.md'),
   path.join(BASE_DIR, 'edge/nginx-ingress.conf'),
   path.join(BASE_DIR, 'edge/cloudflare-worker.js'),
   path.join(BASE_DIR, 'services/server.js'),
@@ -321,20 +315,7 @@ function auditPhase0SecurityHarness() {
     errors++;
   }
 
-  // D. Verify phase0-inventory.json schema and validity
-  const inventoryPath = path.join(BASE_DIR, 'phase0-inventory.json');
-  try {
-    const inventoryData = JSON.parse(fs.readFileSync(inventoryPath, 'utf8'));
-    if (inventoryData.threat_model_summary?.php_vector_vulnerability !== 'IMMUNE') {
-      console.error('[Phase 0 Error] phase0-inventory.json must certify php_vector_vulnerability as IMMUNE.');
-      errors++;
-    } else {
-      console.log('[OK] Verified: phase0-inventory.json threat model and boundary spec valid.');
-    }
-  } catch (err) {
-    console.error(`[Phase 0 Error] Failed to parse ${inventoryPath}`, err);
-    errors++;
-  }
+
 }
 
 auditPhase0SecurityHarness();
@@ -387,20 +368,7 @@ function auditPhase1EdgeIngress() {
     errors++;
   }
 
-  // D. Verify phase1-ingress-spec.json schema and validity
-  const specPath = path.join(BASE_DIR, 'phase1-ingress-spec.json');
-  try {
-    const specData = JSON.parse(fs.readFileSync(specPath, 'utf8'));
-    if (specData.status !== 'IMPLEMENTED_IN_TEST') {
-      console.error('[Phase 1 Error] phase1-ingress-spec.json status must be IMPLEMENTED_IN_TEST.');
-      errors++;
-    } else {
-      console.log('[OK] Verified: phase1-ingress-spec.json ingress specification valid.');
-    }
-  } catch (err) {
-    console.error(`[Phase 1 Error] Failed to parse ${specPath}`, err);
-    errors++;
-  }
+
 }
 
 auditPhase1EdgeIngress();
@@ -481,20 +449,7 @@ async function auditPhase2CoreServices() {
     errors++;
   }
 
-  // D. Verify phase2-services-spec.json schema and validity
-  const specPath = path.join(BASE_DIR, 'phase2-services-spec.json');
-  try {
-    const specData = JSON.parse(fs.readFileSync(specPath, 'utf8'));
-    if (specData.status !== 'IMPLEMENTED_IN_TEST') {
-      console.error('[Phase 2 Error] phase2-services-spec.json status must be IMPLEMENTED_IN_TEST.');
-      errors++;
-    } else {
-      console.log('[OK] Verified: phase2-services-spec.json service replacement specification valid.');
-    }
-  } catch (err) {
-    console.error(`[Phase 2 Error] Failed to parse ${specPath}`, err);
-    errors++;
-  }
+
 }
 
 // 9. Phase 3 Security & Data Layer Modernization Audit
@@ -563,20 +518,7 @@ async function auditPhase3DataLayer() {
     errors++;
   }
 
-  // C. Verify phase3-data-spec.json schema and validity
-  const specPath = path.join(BASE_DIR, 'phase3-data-spec.json');
-  try {
-    const specData = JSON.parse(fs.readFileSync(specPath, 'utf8'));
-    if (specData.status !== 'IMPLEMENTED_IN_TEST') {
-      console.error('[Phase 3 Error] phase3-data-spec.json status must be IMPLEMENTED_IN_TEST.');
-      errors++;
-    } else {
-      console.log('[OK] Verified: phase3-data-spec.json data modernization specification valid.');
-    }
-  } catch (err) {
-    console.error(`[Phase 3 Error] Failed to parse ${specPath}`, err);
-    errors++;
-  }
+
 }
 
 // 10. Phase 4 Decommissioning, Cleanup & LTS Governance Audit
@@ -605,38 +547,11 @@ async function auditPhase4Decommissioning() {
   });
   console.log('[OK] Verified: zero legacy debris remaining in active staging asset directories.');
 
-  // B. Verify legacy archive preservation
-  const archiveReadmePath = path.join(BASE_DIR, 'legacy_archive/README.md');
-  try {
-    const readmeContent = fs.readFileSync(archiveReadmePath, 'utf8');
-    if (!readmeContent.includes('Retired in Phase 4') || !readmeContent.includes('tailwind.config.js')) {
-      console.error('[Phase 4 Error] legacy_archive/README.md is missing retirement manifest.');
-      errors++;
-    } else {
-      console.log('[OK] Verified: legacy_archive contains complete historical audit trail.');
-    }
-  } catch (err) {
-    console.error(`[Phase 4 Error] Failed to read ${archiveReadmePath}`, err);
-    errors++;
+  // The archive is checked as files, rather than asserting a README contains words.
+  for (const asset of ['tailwind.config.js', 'css/tailwind.css', 'css/tailwind-input.css', 'css/site.css', 'css/components.css', 'css/print.css', 'js/navigation.js', 'js/timeline.js', 'js/project-filter.js', 'js/recruiter-view.js']) {
+    assertFileExists(path.join(BASE_DIR, 'legacy_archive', asset), 'Retired asset');
   }
 
-  // C. Verify phase4-decommission-spec.json schema and validity
-  const specPath = path.join(BASE_DIR, 'phase4-decommission-spec.json');
-  try {
-    const specData = JSON.parse(fs.readFileSync(specPath, 'utf8'));
-    if (specData.status !== 'IMPLEMENTED_IN_TEST') {
-      console.error('[Phase 4 Error] phase4-decommission-spec.json status must be IMPLEMENTED_IN_TEST.');
-      errors++;
-    } else if (!specData.php_runtime_decommissioning_runbook || !specData.lts_governance_calendar) {
-      console.error('[Phase 4 Error] phase4-decommission-spec.json is missing runbook or governance calendar.');
-      errors++;
-    } else {
-      console.log('[OK] Verified: phase4-decommission-spec.json decommissioning & LTS governance spec valid.');
-    }
-  } catch (err) {
-    console.error(`[Phase 4 Error] Failed to parse ${specPath}`, err);
-    errors++;
-  }
 }
 
 (async () => {

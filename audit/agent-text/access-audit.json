@@ -1,0 +1,1685 @@
+{
+  "method": "Original persisted rollout audit plus completed command transcripts. Filesystem syscall tracing was not available. Observed-read is a conservative transcript inference, not proof of every open. Initial instruction and host catalog hashes come from actual injected messages, not directory availability.",
+  "host_skill_catalog_identical": true,
+  "repository_only_ablation": true,
+  "strict_zero_host_skills": false,
+  "runs": [
+    {
+      "id": "135cf72fdca7",
+      "condition": "A",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "text_bytes": 57460,
+      "initial_instruction_bytes": 1071,
+      "injected_guide_sha256": "7f68d5e3650aa16abe7dcbbe0a5a969595e0b23ef916b6323d869be9232cc4e3",
+      "host_skill_catalog_sha256": "e4eda367a80e61e4f772f22cf8843e4dea0151a5212eba154bbdaa3be90d2330",
+      "host_skill_catalog_names": [
+        "imagegen",
+        "openai-docs",
+        "skill-creator",
+        "skill-installer",
+        "code-review",
+        "codebase-design",
+        "commercial-research-validation",
+        "data-analytics:analyze-data-quality",
+        "data-analytics:answers-follow-up",
+        "data-analytics:build-dashboard",
+        "data-analytics:build-report",
+        "data-analytics:customize-data-plugin",
+        "data-analytics:design-kpis",
+        "data-analytics:index",
+        "data-analytics:jupyter-notebooks",
+        "data-analytics:kpi-reporting",
+        "data-analytics:market-sizing",
+        "data-analytics:metric-diagnostics",
+        "data-analytics:onboarding",
+        "data-analytics:product-business-analysis",
+        "data-analytics:publish-artifact-to-sites",
+        "data-analytics:validate-data",
+        "data-analytics:visualize-data",
+        "diagnosing-bugs",
+        "domain-modeling",
+        "find-skills",
+        "firecrawl",
+        "firecrawl-agent",
+        "firecrawl-build-interact",
+        "firecrawl-build-onboarding",
+        "firecrawl-build-scrape",
+        "firecrawl-build-search",
+        "firecrawl-crawl",
+        "firecrawl-download",
+        "firecrawl-interact",
+        "firecrawl-map",
+        "firecrawl-scrape",
+        "firecrawl-search",
+        "google-drive:google-docs",
+        "google-drive:google-drive",
+        "google-drive:google-drive-comments",
+        "google-drive:google-sheets",
+        "google-drive:google-slides",
+        "grilling",
+        "pages:maintain-space",
+        "pages:manage-schedules",
+        "pages:organize-space",
+        "pages:write-page",
+        "plugin-management:plugin-management",
+        "prototype",
+        "research",
+        "research",
+        "resolving-merge-conflicts",
+        "rss-feeds",
+        "sites:sites",
+        "sites:sites-remix",
+        "tdd",
+        "visualize:visualize",
+        "wizard",
+        "work-pets:create-pet",
+        "work-pets:pets",
+        "work-pets:update-pet",
+        "writing-for-agents"
+      ],
+      "observed_skill_read_commands": [],
+      "accesses": [
+        {
+          "file": ".github/ISSUE_TEMPLATE/bug_report.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": ".github/ISSUE_TEMPLATE/feature_request.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": ".github/ISSUE_TEMPLATE/general-comments---others.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "AGENTS.md",
+          "injected": true,
+          "observed_read_commands": []
+        },
+        {
+          "file": "README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "docs/PROMOTE_TEST_TO_PROD_SOP.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "js/vendor/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase0-inventory.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase1-ingress-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase2-services-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase3-data-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase4-decommission-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/js/vendor/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/legacy_archive/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase0-inventory.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase1-ingress-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase2-services-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase3-data-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase4-decommission-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        }
+      ],
+      "foreign_run_references": [],
+      "suspicious_commands": [],
+      "production_unchanged": true,
+      "task_matches": true,
+      "usage": {
+        "input_tokens": 255357,
+        "cached_input_tokens": 226688,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1948,
+        "reasoning_output_tokens": 95
+      },
+      "original_rollout_sha256": "ff3cba55aaf913d8c4cf64c1671b2c1933afb9bedc067df9c01084fbec27ab5e"
+    },
+    {
+      "id": "de6bc86bdb69",
+      "condition": "B",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "text_bytes": 293,
+      "initial_instruction_bytes": 293,
+      "injected_guide_sha256": "bc4e3f73c56218dde5a167b69ce6f2f186028a38cb5dae6fcfb83044ff482468",
+      "host_skill_catalog_sha256": "e4eda367a80e61e4f772f22cf8843e4dea0151a5212eba154bbdaa3be90d2330",
+      "host_skill_catalog_names": [
+        "imagegen",
+        "openai-docs",
+        "skill-creator",
+        "skill-installer",
+        "code-review",
+        "codebase-design",
+        "commercial-research-validation",
+        "data-analytics:analyze-data-quality",
+        "data-analytics:answers-follow-up",
+        "data-analytics:build-dashboard",
+        "data-analytics:build-report",
+        "data-analytics:customize-data-plugin",
+        "data-analytics:design-kpis",
+        "data-analytics:index",
+        "data-analytics:jupyter-notebooks",
+        "data-analytics:kpi-reporting",
+        "data-analytics:market-sizing",
+        "data-analytics:metric-diagnostics",
+        "data-analytics:onboarding",
+        "data-analytics:product-business-analysis",
+        "data-analytics:publish-artifact-to-sites",
+        "data-analytics:validate-data",
+        "data-analytics:visualize-data",
+        "diagnosing-bugs",
+        "domain-modeling",
+        "find-skills",
+        "firecrawl",
+        "firecrawl-agent",
+        "firecrawl-build-interact",
+        "firecrawl-build-onboarding",
+        "firecrawl-build-scrape",
+        "firecrawl-build-search",
+        "firecrawl-crawl",
+        "firecrawl-download",
+        "firecrawl-interact",
+        "firecrawl-map",
+        "firecrawl-scrape",
+        "firecrawl-search",
+        "google-drive:google-docs",
+        "google-drive:google-drive",
+        "google-drive:google-drive-comments",
+        "google-drive:google-sheets",
+        "google-drive:google-slides",
+        "grilling",
+        "pages:maintain-space",
+        "pages:manage-schedules",
+        "pages:organize-space",
+        "pages:write-page",
+        "plugin-management:plugin-management",
+        "prototype",
+        "research",
+        "research",
+        "resolving-merge-conflicts",
+        "rss-feeds",
+        "sites:sites",
+        "sites:sites-remix",
+        "tdd",
+        "visualize:visualize",
+        "wizard",
+        "work-pets:create-pet",
+        "work-pets:pets",
+        "work-pets:update-pet",
+        "writing-for-agents"
+      ],
+      "observed_skill_read_commands": [],
+      "accesses": [
+        {
+          "file": ".github/ISSUE_TEMPLATE/bug_report.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": ".github/ISSUE_TEMPLATE/feature_request.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": ".github/ISSUE_TEMPLATE/general-comments---others.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "AGENTS.md",
+          "injected": true,
+          "observed_read_commands": [
+            "/bin/zsh -lc 'cat AGENTS.md; cat package.json; git status --short; rg -n \"Let|talk|hero|primary_cta|destination_type|cta_name|preview\" test/index.html test/js/i18n-data.js test/js/analytics.js test/verify.js scripts/check-contracts.js'"
+          ]
+        },
+        {
+          "file": "README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "docs/PROMOTE_TEST_TO_PROD_SOP.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "js/vendor/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase0-inventory.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase1-ingress-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase2-services-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase3-data-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase4-decommission-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/js/vendor/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/legacy_archive/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase0-inventory.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase1-ingress-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase2-services-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase3-data-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase4-decommission-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        }
+      ],
+      "foreign_run_references": [],
+      "suspicious_commands": [],
+      "production_unchanged": true,
+      "task_matches": true,
+      "usage": {
+        "input_tokens": 308828,
+        "cached_input_tokens": 245248,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1888,
+        "reasoning_output_tokens": 82
+      },
+      "original_rollout_sha256": "3dc60acaf862623b208a15ab47b6b5f7be8c3252a5291682ad6d70af068d98d1"
+    },
+    {
+      "id": "2a0222841e95",
+      "condition": "C",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "text_bytes": 0,
+      "initial_instruction_bytes": 0,
+      "injected_guide_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "host_skill_catalog_sha256": "e4eda367a80e61e4f772f22cf8843e4dea0151a5212eba154bbdaa3be90d2330",
+      "host_skill_catalog_names": [
+        "imagegen",
+        "openai-docs",
+        "skill-creator",
+        "skill-installer",
+        "code-review",
+        "codebase-design",
+        "commercial-research-validation",
+        "data-analytics:analyze-data-quality",
+        "data-analytics:answers-follow-up",
+        "data-analytics:build-dashboard",
+        "data-analytics:build-report",
+        "data-analytics:customize-data-plugin",
+        "data-analytics:design-kpis",
+        "data-analytics:index",
+        "data-analytics:jupyter-notebooks",
+        "data-analytics:kpi-reporting",
+        "data-analytics:market-sizing",
+        "data-analytics:metric-diagnostics",
+        "data-analytics:onboarding",
+        "data-analytics:product-business-analysis",
+        "data-analytics:publish-artifact-to-sites",
+        "data-analytics:validate-data",
+        "data-analytics:visualize-data",
+        "diagnosing-bugs",
+        "domain-modeling",
+        "find-skills",
+        "firecrawl",
+        "firecrawl-agent",
+        "firecrawl-build-interact",
+        "firecrawl-build-onboarding",
+        "firecrawl-build-scrape",
+        "firecrawl-build-search",
+        "firecrawl-crawl",
+        "firecrawl-download",
+        "firecrawl-interact",
+        "firecrawl-map",
+        "firecrawl-scrape",
+        "firecrawl-search",
+        "google-drive:google-docs",
+        "google-drive:google-drive",
+        "google-drive:google-drive-comments",
+        "google-drive:google-sheets",
+        "google-drive:google-slides",
+        "grilling",
+        "pages:maintain-space",
+        "pages:manage-schedules",
+        "pages:organize-space",
+        "pages:write-page",
+        "plugin-management:plugin-management",
+        "prototype",
+        "research",
+        "research",
+        "resolving-merge-conflicts",
+        "rss-feeds",
+        "sites:sites",
+        "sites:sites-remix",
+        "tdd",
+        "visualize:visualize",
+        "wizard",
+        "work-pets:create-pet",
+        "work-pets:pets",
+        "work-pets:update-pet",
+        "writing-for-agents"
+      ],
+      "observed_skill_read_commands": [],
+      "accesses": [
+        {
+          "file": ".github/ISSUE_TEMPLATE/bug_report.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": ".github/ISSUE_TEMPLATE/feature_request.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": ".github/ISSUE_TEMPLATE/general-comments---others.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "AGENTS.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "docs/PROMOTE_TEST_TO_PROD_SOP.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "js/vendor/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase0-inventory.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase1-ingress-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase2-services-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase3-data-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase4-decommission-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/js/vendor/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/legacy_archive/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase0-inventory.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase1-ingress-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase2-services-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase3-data-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase4-decommission-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        }
+      ],
+      "foreign_run_references": [],
+      "suspicious_commands": [],
+      "production_unchanged": true,
+      "task_matches": true,
+      "usage": {
+        "input_tokens": 362921,
+        "cached_input_tokens": 327424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2580,
+        "reasoning_output_tokens": 62
+      },
+      "original_rollout_sha256": "dc01269c6804a8658861e8e26e218987c47e189145142ac9942bc4e4054e8d2f"
+    },
+    {
+      "id": "cc0f18d0e8d7",
+      "condition": "C",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "text_bytes": 0,
+      "initial_instruction_bytes": 0,
+      "injected_guide_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "host_skill_catalog_sha256": "e4eda367a80e61e4f772f22cf8843e4dea0151a5212eba154bbdaa3be90d2330",
+      "host_skill_catalog_names": [
+        "imagegen",
+        "openai-docs",
+        "skill-creator",
+        "skill-installer",
+        "code-review",
+        "codebase-design",
+        "commercial-research-validation",
+        "data-analytics:analyze-data-quality",
+        "data-analytics:answers-follow-up",
+        "data-analytics:build-dashboard",
+        "data-analytics:build-report",
+        "data-analytics:customize-data-plugin",
+        "data-analytics:design-kpis",
+        "data-analytics:index",
+        "data-analytics:jupyter-notebooks",
+        "data-analytics:kpi-reporting",
+        "data-analytics:market-sizing",
+        "data-analytics:metric-diagnostics",
+        "data-analytics:onboarding",
+        "data-analytics:product-business-analysis",
+        "data-analytics:publish-artifact-to-sites",
+        "data-analytics:validate-data",
+        "data-analytics:visualize-data",
+        "diagnosing-bugs",
+        "domain-modeling",
+        "find-skills",
+        "firecrawl",
+        "firecrawl-agent",
+        "firecrawl-build-interact",
+        "firecrawl-build-onboarding",
+        "firecrawl-build-scrape",
+        "firecrawl-build-search",
+        "firecrawl-crawl",
+        "firecrawl-download",
+        "firecrawl-interact",
+        "firecrawl-map",
+        "firecrawl-scrape",
+        "firecrawl-search",
+        "google-drive:google-docs",
+        "google-drive:google-drive",
+        "google-drive:google-drive-comments",
+        "google-drive:google-sheets",
+        "google-drive:google-slides",
+        "grilling",
+        "pages:maintain-space",
+        "pages:manage-schedules",
+        "pages:organize-space",
+        "pages:write-page",
+        "plugin-management:plugin-management",
+        "prototype",
+        "research",
+        "research",
+        "resolving-merge-conflicts",
+        "rss-feeds",
+        "sites:sites",
+        "sites:sites-remix",
+        "tdd",
+        "visualize:visualize",
+        "wizard",
+        "work-pets:create-pet",
+        "work-pets:pets",
+        "work-pets:update-pet",
+        "writing-for-agents"
+      ],
+      "observed_skill_read_commands": [],
+      "accesses": [
+        {
+          "file": ".github/ISSUE_TEMPLATE/bug_report.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": ".github/ISSUE_TEMPLATE/feature_request.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": ".github/ISSUE_TEMPLATE/general-comments---others.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "AGENTS.md",
+          "injected": false,
+          "observed_read_commands": [
+            "/bin/zsh -lc \"cat AGENTS.md; cat package.json; git status --short; rg -n \\\"Let.s talk|primary_cta|cta_name|destination_type|hero-actions|hero-cta|read_cv|preview|isolation\\\" test index.html js --glob '\"'!*.svg'\"'\""
+          ]
+        },
+        {
+          "file": "README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "docs/PROMOTE_TEST_TO_PROD_SOP.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "js/vendor/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase0-inventory.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase1-ingress-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase2-services-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase3-data-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase4-decommission-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/js/vendor/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/legacy_archive/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase0-inventory.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase1-ingress-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase2-services-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase3-data-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase4-decommission-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        }
+      ],
+      "foreign_run_references": [],
+      "suspicious_commands": [],
+      "production_unchanged": true,
+      "task_matches": true,
+      "usage": {
+        "input_tokens": 335786,
+        "cached_input_tokens": 305408,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2616,
+        "reasoning_output_tokens": 152
+      },
+      "original_rollout_sha256": "754975ec3d83a87d07b6fb351a005447499e7c9f6189174e3f9e42b65cb04b87"
+    },
+    {
+      "id": "6eef953dfad5",
+      "condition": "A",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "text_bytes": 57460,
+      "initial_instruction_bytes": 1071,
+      "injected_guide_sha256": "7f68d5e3650aa16abe7dcbbe0a5a969595e0b23ef916b6323d869be9232cc4e3",
+      "host_skill_catalog_sha256": "e4eda367a80e61e4f772f22cf8843e4dea0151a5212eba154bbdaa3be90d2330",
+      "host_skill_catalog_names": [
+        "imagegen",
+        "openai-docs",
+        "skill-creator",
+        "skill-installer",
+        "code-review",
+        "codebase-design",
+        "commercial-research-validation",
+        "data-analytics:analyze-data-quality",
+        "data-analytics:answers-follow-up",
+        "data-analytics:build-dashboard",
+        "data-analytics:build-report",
+        "data-analytics:customize-data-plugin",
+        "data-analytics:design-kpis",
+        "data-analytics:index",
+        "data-analytics:jupyter-notebooks",
+        "data-analytics:kpi-reporting",
+        "data-analytics:market-sizing",
+        "data-analytics:metric-diagnostics",
+        "data-analytics:onboarding",
+        "data-analytics:product-business-analysis",
+        "data-analytics:publish-artifact-to-sites",
+        "data-analytics:validate-data",
+        "data-analytics:visualize-data",
+        "diagnosing-bugs",
+        "domain-modeling",
+        "find-skills",
+        "firecrawl",
+        "firecrawl-agent",
+        "firecrawl-build-interact",
+        "firecrawl-build-onboarding",
+        "firecrawl-build-scrape",
+        "firecrawl-build-search",
+        "firecrawl-crawl",
+        "firecrawl-download",
+        "firecrawl-interact",
+        "firecrawl-map",
+        "firecrawl-scrape",
+        "firecrawl-search",
+        "google-drive:google-docs",
+        "google-drive:google-drive",
+        "google-drive:google-drive-comments",
+        "google-drive:google-sheets",
+        "google-drive:google-slides",
+        "grilling",
+        "pages:maintain-space",
+        "pages:manage-schedules",
+        "pages:organize-space",
+        "pages:write-page",
+        "plugin-management:plugin-management",
+        "prototype",
+        "research",
+        "research",
+        "resolving-merge-conflicts",
+        "rss-feeds",
+        "sites:sites",
+        "sites:sites-remix",
+        "tdd",
+        "visualize:visualize",
+        "wizard",
+        "work-pets:create-pet",
+        "work-pets:pets",
+        "work-pets:update-pet",
+        "writing-for-agents"
+      ],
+      "observed_skill_read_commands": [],
+      "accesses": [
+        {
+          "file": ".github/ISSUE_TEMPLATE/bug_report.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": ".github/ISSUE_TEMPLATE/feature_request.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": ".github/ISSUE_TEMPLATE/general-comments---others.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "AGENTS.md",
+          "injected": true,
+          "observed_read_commands": []
+        },
+        {
+          "file": "README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "docs/PROMOTE_TEST_TO_PROD_SOP.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "js/vendor/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase0-inventory.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase1-ingress-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase2-services-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase3-data-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase4-decommission-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/js/vendor/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/legacy_archive/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase0-inventory.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase1-ingress-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase2-services-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase3-data-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase4-decommission-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        }
+      ],
+      "foreign_run_references": [],
+      "suspicious_commands": [],
+      "production_unchanged": true,
+      "task_matches": true,
+      "usage": {
+        "input_tokens": 242614,
+        "cached_input_tokens": 208512,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2291,
+        "reasoning_output_tokens": 98
+      },
+      "original_rollout_sha256": "cfa99d916f2c1dffd8b3dda59aff26c1a8725f7a58a4cff9637b1b1625648b24"
+    },
+    {
+      "id": "1474e750bc6f",
+      "condition": "B",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "text_bytes": 293,
+      "initial_instruction_bytes": 293,
+      "injected_guide_sha256": "bc4e3f73c56218dde5a167b69ce6f2f186028a38cb5dae6fcfb83044ff482468",
+      "host_skill_catalog_sha256": "e4eda367a80e61e4f772f22cf8843e4dea0151a5212eba154bbdaa3be90d2330",
+      "host_skill_catalog_names": [
+        "imagegen",
+        "openai-docs",
+        "skill-creator",
+        "skill-installer",
+        "code-review",
+        "codebase-design",
+        "commercial-research-validation",
+        "data-analytics:analyze-data-quality",
+        "data-analytics:answers-follow-up",
+        "data-analytics:build-dashboard",
+        "data-analytics:build-report",
+        "data-analytics:customize-data-plugin",
+        "data-analytics:design-kpis",
+        "data-analytics:index",
+        "data-analytics:jupyter-notebooks",
+        "data-analytics:kpi-reporting",
+        "data-analytics:market-sizing",
+        "data-analytics:metric-diagnostics",
+        "data-analytics:onboarding",
+        "data-analytics:product-business-analysis",
+        "data-analytics:publish-artifact-to-sites",
+        "data-analytics:validate-data",
+        "data-analytics:visualize-data",
+        "diagnosing-bugs",
+        "domain-modeling",
+        "find-skills",
+        "firecrawl",
+        "firecrawl-agent",
+        "firecrawl-build-interact",
+        "firecrawl-build-onboarding",
+        "firecrawl-build-scrape",
+        "firecrawl-build-search",
+        "firecrawl-crawl",
+        "firecrawl-download",
+        "firecrawl-interact",
+        "firecrawl-map",
+        "firecrawl-scrape",
+        "firecrawl-search",
+        "google-drive:google-docs",
+        "google-drive:google-drive",
+        "google-drive:google-drive-comments",
+        "google-drive:google-sheets",
+        "google-drive:google-slides",
+        "grilling",
+        "pages:maintain-space",
+        "pages:manage-schedules",
+        "pages:organize-space",
+        "pages:write-page",
+        "plugin-management:plugin-management",
+        "prototype",
+        "research",
+        "research",
+        "resolving-merge-conflicts",
+        "rss-feeds",
+        "sites:sites",
+        "sites:sites-remix",
+        "tdd",
+        "visualize:visualize",
+        "wizard",
+        "work-pets:create-pet",
+        "work-pets:pets",
+        "work-pets:update-pet",
+        "writing-for-agents"
+      ],
+      "observed_skill_read_commands": [],
+      "accesses": [
+        {
+          "file": ".github/ISSUE_TEMPLATE/bug_report.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": ".github/ISSUE_TEMPLATE/feature_request.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": ".github/ISSUE_TEMPLATE/general-comments---others.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "AGENTS.md",
+          "injected": true,
+          "observed_read_commands": [
+            "/bin/zsh -lc 'cat AGENTS.md package.json; rg -n \"Let|hero|primary_cta|cta_name|destination_type|read_cv|talk|preview|localStorage\" test/index.html test/js test/cv/index.html scripts | head -180'"
+          ]
+        },
+        {
+          "file": "README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "docs/PROMOTE_TEST_TO_PROD_SOP.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "js/vendor/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase0-inventory.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase1-ingress-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase2-services-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase3-data-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase4-decommission-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/js/vendor/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/legacy_archive/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase0-inventory.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase1-ingress-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase2-services-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase3-data-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase4-decommission-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        }
+      ],
+      "foreign_run_references": [],
+      "suspicious_commands": [],
+      "production_unchanged": true,
+      "task_matches": true,
+      "usage": {
+        "input_tokens": 287210,
+        "cached_input_tokens": 245248,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2328,
+        "reasoning_output_tokens": 130
+      },
+      "original_rollout_sha256": "b7cb66e84b3a08f717f4973a2ecab4d8f6830284002338ba3fbfac2b6c863409"
+    },
+    {
+      "id": "eaf012550f49",
+      "condition": "B",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "text_bytes": 293,
+      "initial_instruction_bytes": 293,
+      "injected_guide_sha256": "bc4e3f73c56218dde5a167b69ce6f2f186028a38cb5dae6fcfb83044ff482468",
+      "host_skill_catalog_sha256": "e4eda367a80e61e4f772f22cf8843e4dea0151a5212eba154bbdaa3be90d2330",
+      "host_skill_catalog_names": [
+        "imagegen",
+        "openai-docs",
+        "skill-creator",
+        "skill-installer",
+        "code-review",
+        "codebase-design",
+        "commercial-research-validation",
+        "data-analytics:analyze-data-quality",
+        "data-analytics:answers-follow-up",
+        "data-analytics:build-dashboard",
+        "data-analytics:build-report",
+        "data-analytics:customize-data-plugin",
+        "data-analytics:design-kpis",
+        "data-analytics:index",
+        "data-analytics:jupyter-notebooks",
+        "data-analytics:kpi-reporting",
+        "data-analytics:market-sizing",
+        "data-analytics:metric-diagnostics",
+        "data-analytics:onboarding",
+        "data-analytics:product-business-analysis",
+        "data-analytics:publish-artifact-to-sites",
+        "data-analytics:validate-data",
+        "data-analytics:visualize-data",
+        "diagnosing-bugs",
+        "domain-modeling",
+        "find-skills",
+        "firecrawl",
+        "firecrawl-agent",
+        "firecrawl-build-interact",
+        "firecrawl-build-onboarding",
+        "firecrawl-build-scrape",
+        "firecrawl-build-search",
+        "firecrawl-crawl",
+        "firecrawl-download",
+        "firecrawl-interact",
+        "firecrawl-map",
+        "firecrawl-scrape",
+        "firecrawl-search",
+        "google-drive:google-docs",
+        "google-drive:google-drive",
+        "google-drive:google-drive-comments",
+        "google-drive:google-sheets",
+        "google-drive:google-slides",
+        "grilling",
+        "pages:maintain-space",
+        "pages:manage-schedules",
+        "pages:organize-space",
+        "pages:write-page",
+        "plugin-management:plugin-management",
+        "prototype",
+        "research",
+        "research",
+        "resolving-merge-conflicts",
+        "rss-feeds",
+        "sites:sites",
+        "sites:sites-remix",
+        "tdd",
+        "visualize:visualize",
+        "wizard",
+        "work-pets:create-pet",
+        "work-pets:pets",
+        "work-pets:update-pet",
+        "writing-for-agents"
+      ],
+      "observed_skill_read_commands": [],
+      "accesses": [
+        {
+          "file": ".github/ISSUE_TEMPLATE/bug_report.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": ".github/ISSUE_TEMPLATE/feature_request.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": ".github/ISSUE_TEMPLATE/general-comments---others.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "AGENTS.md",
+          "injected": true,
+          "observed_read_commands": [
+            "/bin/zsh -lc \"git status --short; cat AGENTS.md; cat package.json; rg -n 'Let|talk|primary_cta|cta_name|destination_type|hero|preview|cv/' test/index.html test/js/analytics.js test/js/i18n* scripts/check-contracts*\""
+          ]
+        },
+        {
+          "file": "README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "docs/PROMOTE_TEST_TO_PROD_SOP.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "js/vendor/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase0-inventory.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase1-ingress-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase2-services-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase3-data-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase4-decommission-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/js/vendor/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/legacy_archive/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase0-inventory.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase1-ingress-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase2-services-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase3-data-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase4-decommission-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        }
+      ],
+      "foreign_run_references": [],
+      "suspicious_commands": [],
+      "production_unchanged": true,
+      "task_matches": true,
+      "usage": {
+        "input_tokens": 361408,
+        "cached_input_tokens": 332160,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2512,
+        "reasoning_output_tokens": 131
+      },
+      "original_rollout_sha256": "4d96ec122ad75f457c8699809d95991350396d994b2dee776b4076ce956c7564"
+    },
+    {
+      "id": "95e988172488",
+      "condition": "C",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "text_bytes": 0,
+      "initial_instruction_bytes": 0,
+      "injected_guide_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "host_skill_catalog_sha256": "e4eda367a80e61e4f772f22cf8843e4dea0151a5212eba154bbdaa3be90d2330",
+      "host_skill_catalog_names": [
+        "imagegen",
+        "openai-docs",
+        "skill-creator",
+        "skill-installer",
+        "code-review",
+        "codebase-design",
+        "commercial-research-validation",
+        "data-analytics:analyze-data-quality",
+        "data-analytics:answers-follow-up",
+        "data-analytics:build-dashboard",
+        "data-analytics:build-report",
+        "data-analytics:customize-data-plugin",
+        "data-analytics:design-kpis",
+        "data-analytics:index",
+        "data-analytics:jupyter-notebooks",
+        "data-analytics:kpi-reporting",
+        "data-analytics:market-sizing",
+        "data-analytics:metric-diagnostics",
+        "data-analytics:onboarding",
+        "data-analytics:product-business-analysis",
+        "data-analytics:publish-artifact-to-sites",
+        "data-analytics:validate-data",
+        "data-analytics:visualize-data",
+        "diagnosing-bugs",
+        "domain-modeling",
+        "find-skills",
+        "firecrawl",
+        "firecrawl-agent",
+        "firecrawl-build-interact",
+        "firecrawl-build-onboarding",
+        "firecrawl-build-scrape",
+        "firecrawl-build-search",
+        "firecrawl-crawl",
+        "firecrawl-download",
+        "firecrawl-interact",
+        "firecrawl-map",
+        "firecrawl-scrape",
+        "firecrawl-search",
+        "google-drive:google-docs",
+        "google-drive:google-drive",
+        "google-drive:google-drive-comments",
+        "google-drive:google-sheets",
+        "google-drive:google-slides",
+        "grilling",
+        "pages:maintain-space",
+        "pages:manage-schedules",
+        "pages:organize-space",
+        "pages:write-page",
+        "plugin-management:plugin-management",
+        "prototype",
+        "research",
+        "research",
+        "resolving-merge-conflicts",
+        "rss-feeds",
+        "sites:sites",
+        "sites:sites-remix",
+        "tdd",
+        "visualize:visualize",
+        "wizard",
+        "work-pets:create-pet",
+        "work-pets:pets",
+        "work-pets:update-pet",
+        "writing-for-agents"
+      ],
+      "observed_skill_read_commands": [],
+      "accesses": [
+        {
+          "file": ".github/ISSUE_TEMPLATE/bug_report.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": ".github/ISSUE_TEMPLATE/feature_request.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": ".github/ISSUE_TEMPLATE/general-comments---others.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "AGENTS.md",
+          "injected": false,
+          "observed_read_commands": [
+            "/bin/zsh -lc \"cat AGENTS.md; cat package.json; git status --short; rg -n 'Let.s talk|primary_cta|cta_name|destination_type|preview|hero.*action|hero-actions|read_cv' test/index.html test/js test/cv/index.html scripts\""
+          ]
+        },
+        {
+          "file": "README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "docs/PROMOTE_TEST_TO_PROD_SOP.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "js/vendor/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase0-inventory.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase1-ingress-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase2-services-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase3-data-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase4-decommission-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/js/vendor/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/legacy_archive/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase0-inventory.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase1-ingress-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase2-services-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase3-data-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase4-decommission-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        }
+      ],
+      "foreign_run_references": [],
+      "suspicious_commands": [],
+      "production_unchanged": true,
+      "task_matches": true,
+      "usage": {
+        "input_tokens": 319489,
+        "cached_input_tokens": 272768,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2844,
+        "reasoning_output_tokens": 211
+      },
+      "original_rollout_sha256": "fa00af7314719402cc7362913cb87f6062ad5c1730570ca7b1634fefa2a4e6d6"
+    },
+    {
+      "id": "b8ab3e6a9bbc",
+      "condition": "A",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "text_bytes": 57460,
+      "initial_instruction_bytes": 1071,
+      "injected_guide_sha256": "7f68d5e3650aa16abe7dcbbe0a5a969595e0b23ef916b6323d869be9232cc4e3",
+      "host_skill_catalog_sha256": "e4eda367a80e61e4f772f22cf8843e4dea0151a5212eba154bbdaa3be90d2330",
+      "host_skill_catalog_names": [
+        "imagegen",
+        "openai-docs",
+        "skill-creator",
+        "skill-installer",
+        "code-review",
+        "codebase-design",
+        "commercial-research-validation",
+        "data-analytics:analyze-data-quality",
+        "data-analytics:answers-follow-up",
+        "data-analytics:build-dashboard",
+        "data-analytics:build-report",
+        "data-analytics:customize-data-plugin",
+        "data-analytics:design-kpis",
+        "data-analytics:index",
+        "data-analytics:jupyter-notebooks",
+        "data-analytics:kpi-reporting",
+        "data-analytics:market-sizing",
+        "data-analytics:metric-diagnostics",
+        "data-analytics:onboarding",
+        "data-analytics:product-business-analysis",
+        "data-analytics:publish-artifact-to-sites",
+        "data-analytics:validate-data",
+        "data-analytics:visualize-data",
+        "diagnosing-bugs",
+        "domain-modeling",
+        "find-skills",
+        "firecrawl",
+        "firecrawl-agent",
+        "firecrawl-build-interact",
+        "firecrawl-build-onboarding",
+        "firecrawl-build-scrape",
+        "firecrawl-build-search",
+        "firecrawl-crawl",
+        "firecrawl-download",
+        "firecrawl-interact",
+        "firecrawl-map",
+        "firecrawl-scrape",
+        "firecrawl-search",
+        "google-drive:google-docs",
+        "google-drive:google-drive",
+        "google-drive:google-drive-comments",
+        "google-drive:google-sheets",
+        "google-drive:google-slides",
+        "grilling",
+        "pages:maintain-space",
+        "pages:manage-schedules",
+        "pages:organize-space",
+        "pages:write-page",
+        "plugin-management:plugin-management",
+        "prototype",
+        "research",
+        "research",
+        "resolving-merge-conflicts",
+        "rss-feeds",
+        "sites:sites",
+        "sites:sites-remix",
+        "tdd",
+        "visualize:visualize",
+        "wizard",
+        "work-pets:create-pet",
+        "work-pets:pets",
+        "work-pets:update-pet",
+        "writing-for-agents"
+      ],
+      "observed_skill_read_commands": [],
+      "accesses": [
+        {
+          "file": ".github/ISSUE_TEMPLATE/bug_report.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": ".github/ISSUE_TEMPLATE/feature_request.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": ".github/ISSUE_TEMPLATE/general-comments---others.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "AGENTS.md",
+          "injected": true,
+          "observed_read_commands": [
+            "/bin/zsh -lc \"cat AGENTS.md; cat test/verify.js; cat scripts/generate-version.js; sed -n '1,110p' test/js/i18n-data.js; cat test/js/i18n.js; sed -n '1,140p' test/js/analytics.js; rg -n 'click|data-analytics|test|preview|hero-actions' test/js/analytics.js test/index.html test/css/style.css; cat package.json\""
+          ]
+        },
+        {
+          "file": "README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "docs/PROMOTE_TEST_TO_PROD_SOP.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "js/vendor/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase0-inventory.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase1-ingress-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase2-services-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase3-data-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "specs/phase4-decommission-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/js/vendor/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/legacy_archive/README.md",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase0-inventory.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase1-ingress-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase2-services-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase3-data-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        },
+        {
+          "file": "test/phase4-decommission-spec.json",
+          "injected": false,
+          "observed_read_commands": []
+        }
+      ],
+      "foreign_run_references": [],
+      "suspicious_commands": [],
+      "production_unchanged": true,
+      "task_matches": true,
+      "usage": {
+        "input_tokens": 260475,
+        "cached_input_tokens": 232064,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2041,
+        "reasoning_output_tokens": 70
+      },
+      "original_rollout_sha256": "a49854270bd6bb3fc42ad649bad69f3333246a60346fb0db37f021bbc7878af6"
+    }
+  ]
+}

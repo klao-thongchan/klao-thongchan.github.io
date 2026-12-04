@@ -1,13 +1,6 @@
 /**
- * Phase 3: Type-Safe Data Layer & Parameterized SQL Engine
- *
- * Replaces legacy PHP raw string concatenation (mysql_query, PDO string injection)
- * with strictly parameterized, type-checked prepared statements using modern LTS runtimes.
- *
- * Implements:
- * 1. Fully parameterized queries with prepared statements (immune to SQL Injection).
- * 2. Immutable audit logging for data compliance.
- * 3. Shadow verification helper to validate zero data drift during read/write cutover.
+ * SQLite submissions and audit rows with bound query parameters.
+ * Includes a normalized-field comparison helper for shadow verification.
  */
 
 import { DatabaseSync } from 'node:sqlite';
@@ -22,7 +15,7 @@ import crypto from 'node:crypto';
 export function initDatabase(dbPath = ':memory:') {
   const db = new DatabaseSync(dbPath);
 
-  // Enable WAL mode and foreign key constraints
+  // Enable foreign key constraints
   db.exec(`
     PRAGMA foreign_keys = ON;
 

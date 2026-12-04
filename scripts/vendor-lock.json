@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "packages": {
+    "three": "0.180.0",
+    "esbuild": "0.25.9"
+  },
+  "format": "esm",
+  "minify": true,
+  "provenance": "Pinned recipe and artifact digests recorded from the pre-audit repository; independent reproducibility is established only when --write successfully rebuilds matching bytes.",
+  "entrySha256": "bf7f40879e63918d8a06873dd01ed088c492424f4c9d2e12b0ea960e026d473f",
+  "bundleSha256": "622dc021e8c0daca0a13f0351b8300d2113fb9e1ea32548aa76fa3ebcee604a9",
+  "licenseSha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+  "directories": [
+    "js/vendor",
+    "test/js/vendor"
+  ]
+}

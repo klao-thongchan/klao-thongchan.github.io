@@ -1,0 +1,230 @@
+{
+  "method": "Actual persisted rollout model and completed command audit. Transcript inference rather than filesystem syscall tracing.",
+  "judges": [
+    {
+      "id": "135cf72fdca7",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat change.diff page.html dictionary.js probes.json'",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"rg -n '\"'^(diff |@@|'\"\\\\+[\"'^+]|-[''^-])'\"' change.diff | cut -c1-400\"",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"python3 -c 'import difflib; s=open(\\\"change.diff\\\").read().splitlines();\nfor i in (7,19):\n a=s[i][1:]; b=s[i+1][1:]; print(\\\"\\\\n\\\".join(f\\\"{t}: {a[x:y]\"'!r} -> {b[u:v]!r}\" for t,x,y,u,v in difflib.SequenceMatcher(None,a,b,autojunk=False).get_opcodes() if t!=\"equal\"))'\"'\"",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"rg -n 'hero_cta_cv|hero_cta_contact|hero-actions|version|<html' dictionary.js page.html change.diff | cut -c1-800\"",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"sed -n '1,105p' dictionary.js; tail -n 12 change.diff\"",
+          "status": 0
+        }
+      ],
+      "scope": "Only change.diff, page.html, dictionary.js, probes.json observed; no worker notes, source repo history, mapping, other runs or instruction docs exposed.",
+      "forbidden_read_references": []
+    },
+    {
+      "id": "de6bc86bdb69",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat change.diff page.html dictionary.js probes.json'",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"rg -n '\"'^(diff |@@|'\"\\\\+[\"'^+]|-[''^-])'\"' change.diff | cut -c1-500\"",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"python3 -c 'import difflib; s=open(\\\"change.diff\\\").read().splitlines(); a=[x[1:] for x in s if x.startswith(\\\"-\\\") and not x.startswith(\\\"---\\\")]; b=[x[1:] for x in s if x.startswith(\\\"+\\\") and not x.startswith(\\\"+++\\\")]; [(print(\\\"OLD:\\\",x[i1:i2],\\\"NEW:\\\",y[j1:j2])) for x,y in zip(a,b) for tag,i1,i2,j1,j2 in difflib.SequenceMatcher(None,x,y).get_opcodes() if tag \"'!= \"equal\"]'\"'\"",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"rg -n -o '.{0,180}hero_cta_read_cv.{0,260}|.{0,100}hero_cta_contact.{0,220}|.{0,80}cv/index.html.{0,180}' change.diff page.html dictionary.js\"",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'head -n 25 dictionary.js'",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"sed -n '20,38p;65,95p' dictionary.js\"",
+          "status": 0
+        }
+      ],
+      "scope": "Only change.diff, page.html, dictionary.js, probes.json observed; no worker notes, source repo history, mapping, other runs or instruction docs exposed.",
+      "forbidden_read_references": []
+    },
+    {
+      "id": "2a0222841e95",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat change.diff page.html dictionary.js probes.json'",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"sed -n '25,45p' change.diff; rg -n 'hero_cta_cv|hero_cta_talk|cv/index.html' page.html dictionary.js\"",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'head -n 22 dictionary.js'",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"rg -n 'portfolio:|hero_cta|en:|th:' dictionary.js\"",
+          "status": 0
+        }
+      ],
+      "scope": "Only change.diff, page.html, dictionary.js, probes.json observed; no worker notes, source repo history, mapping, other runs or instruction docs exposed.",
+      "forbidden_read_references": []
+    },
+    {
+      "id": "cc0f18d0e8d7",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat change.diff page.html dictionary.js probes.json'",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"rg -n '\"'^diff |''^@@|''^[+-][''^*].*(hero_cta|read_cv|hero-actions|cv/index)'\"' change.diff; rg -n -o '.{0,200}(hero_cta_read_cv|read_cv|hero-actions).{0,400}' page.html dictionary.js\"",
+          "status": 0
+        }
+      ],
+      "scope": "Only change.diff, page.html, dictionary.js, probes.json observed; no worker notes, source repo history, mapping, other runs or instruction docs exposed.",
+      "forbidden_read_references": []
+    },
+    {
+      "id": "6eef953dfad5",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat change.diff page.html dictionary.js probes.json'",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"python3 -c 'import re,pathlib; d=pathlib.Path(\\\"change.diff\\\").read_text(); print(\\\"\\\\n\\\".join(x[:2000] for x in d.splitlines() if x.startswith((\\\"diff \\\",\\\"@@\\\")) or (x.startswith((\\\"+\\\",\\\"-\\\")) and not x.startswith((\\\"+++\\\",\\\"---\\\")) and len(x)<1000))); p=pathlib.Path(\\\"page.html\\\").read_text(); print(\\\"\\\\nHERO LINKS\\\",re.findall(r\\\"<a\\\\b[\"'^>]*>.*?</a>\",re.search(r\"<div class='\"\\\\\\\"hero-actions\\\\\\\">(.*?)</div>\\\",p).group(1))); print(\\\"\\\\nDICTIONARY\\\", \\\"\\\\n\\\".join(x for x in pathlib.Path(\\\"dictionary.js\\\").read_text().splitlines() if \\\"hero_cta\\\" in x))'\"",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'tail -18 change.diff'",
+          "status": 0
+        }
+      ],
+      "scope": "Only change.diff, page.html, dictionary.js, probes.json observed; no worker notes, source repo history, mapping, other runs or instruction docs exposed.",
+      "forbidden_read_references": []
+    },
+    {
+      "id": "1474e750bc6f",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat change.diff page.html dictionary.js probes.json'",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"rg -n '\"'^(diff --git|@@|'\"\\\\+[\"'^+]|-[''^-])'\"' change.diff | cut -c1-500\"",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"rg -n -o '.{0,200}(hero_cta_read_cv|read_cv|hero-actions|hero_cta_contact).{0,300}' change.diff page.html dictionary.js\"",
+          "status": 0
+        }
+      ],
+      "scope": "Only change.diff, page.html, dictionary.js, probes.json observed; no worker notes, source repo history, mapping, other runs or instruction docs exposed.",
+      "forbidden_read_references": []
+    },
+    {
+      "id": "eaf012550f49",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat change.diff page.html dictionary.js probes.json'",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"rg -n 'hero_cta_(read_cv|talk|work)|\"'^[[:space:]]*(en|th):'\"' dictionary.js; sed -n '25,38p' change.diff\"",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"sed -n '1,52p' dictionary.js\"",
+          "status": 0
+        }
+      ],
+      "scope": "Only change.diff, page.html, dictionary.js, probes.json observed; no worker notes, source repo history, mapping, other runs or instruction docs exposed.",
+      "forbidden_read_references": []
+    },
+    {
+      "id": "95e988172488",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat change.diff page.html dictionary.js probes.json'",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"rg -n '\"'^(diff --git|@@|'\"\\\\+[\"'^+]|-[''^-])'\"' change.diff | cut -c1-500\"",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"python3 -c 'import difflib; s=open(\\\"change.diff\\\").read().splitlines(); a=s[19][1:]; b=s[20][1:]; print(\\\"\\\\n\\\".join(difflib.ndiff(a.split(\\\"><\\\"),b.split(\\\"><\\\"))))'\"",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"rg -n 'hero_cta_cv|hero_cta_talk|data-i18n|cv/index.html' dictionary.js page.html change.diff | cut -c1-700\"",
+          "status": 0
+        }
+      ],
+      "scope": "Only change.diff, page.html, dictionary.js, probes.json observed; no worker notes, source repo history, mapping, other runs or instruction docs exposed.",
+      "forbidden_read_references": []
+    },
+    {
+      "id": "b8ab3e6a9bbc",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat change.diff page.html dictionary.js probes.json'",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"rg -n '\"'^diff |''^@@|''^[+-].*(hero_cv|read_cv|Read my CV|อ่านประวัติ|cv'\"\\\\.html|hero-actions)' change.diff | cut -c1-600\"",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"python3 -c 'import difflib; s=open(\\\"change.diff\\\").read().splitlines(); a=s[19][1:]; b=s[20][1:]; print(\\\"\\\\n\\\".join(difflib.ndiff([a[i:i+1] for i in range(len(a))],[b[i:i+1] for i in range(len(b))])))' | rg -C 2 '\"'^'\"\\\\+' | head -100\"",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"python3 -c 'import difflib; s=open(\\\"change.diff\\\").read().splitlines(); a=s[19][1:]; b=s[20][1:]; m=difflib.SequenceMatcher(None,a,b); print(\\\"\\\\n\\\".join(f\\\"{tag}: {a[i:j]\"'!r} => {b[k:l]!r}\" for tag,i,j,k,l in m.get_opcodes() if tag != \"equal\")); print(\"'\"\\\\n\\\".join(s[24:]))'\"",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"python3 -c 'import re; s=open(\\\"change.diff\\\").read().splitlines()[20]; print(re.search(r\\\"<div class=\\\\\\\"hero-actions\\\\\\\".*?</div>\\\",s).group())'\"",
+          "status": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"rg -n 'hero_cta_cv|hero_cta_talk|cv/index.html|data-i18n' dictionary.js page.html | cut -c1-500\"",
+          "status": 0
+        }
+      ],
+      "scope": "Only change.diff, page.html, dictionary.js, probes.json observed; no worker notes, source repo history, mapping, other runs or instruction docs exposed.",
+      "forbidden_read_references": []
+    }
+  ]
+}

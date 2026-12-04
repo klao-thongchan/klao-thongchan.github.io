@@ -32,7 +32,10 @@ export default {
     const url = new URL(request.url);
 
     // 1. Detect and reject CGI Argument Injection / PHP2Shell payload vectors
-    if (url.search && MALICIOUS_QUERY_PATTERNS.test(url.search)) {
+    const maliciousQuery = MALICIOUS_QUERY_PATTERNS.test(url.search) ||
+      [...url.searchParams].some(([key, value]) =>
+        MALICIOUS_QUERY_PATTERNS.test(key) || MALICIOUS_QUERY_PATTERNS.test(value));
+    if (maliciousQuery) {
       return new Response('403 Forbidden: Malicious argument signature detected by Edge Ingress.', {
         status: 403,
         headers: { 'Content-Type': 'text/plain', ...SECURITY_HEADERS }

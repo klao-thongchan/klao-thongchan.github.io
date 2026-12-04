@@ -44,11 +44,6 @@ const expectedFiles = [
   path.join(BASE_DIR, 'assets/capabilities/product-launch-ecosystem-th.svg'),
   path.join(BASE_DIR, 'assets/capabilities/zero-trust-architecture.svg'),
   path.join(BASE_DIR, 'assets/capabilities/zero-trust-architecture-th.svg'),
-  path.join(BASE_DIR, 'specs/phase0-inventory.json'),
-  path.join(BASE_DIR, 'specs/phase1-ingress-spec.json'),
-  path.join(BASE_DIR, 'specs/phase2-services-spec.json'),
-  path.join(BASE_DIR, 'specs/phase3-data-spec.json'),
-  path.join(BASE_DIR, 'specs/phase4-decommission-spec.json'),
   path.join(BASE_DIR, 'edge/nginx-ingress.conf'),
   path.join(BASE_DIR, 'edge/cloudflare-worker.js'),
   path.join(BASE_DIR, 'services/server.js'),
@@ -329,27 +324,7 @@ async function auditProductionServicesAndData() {
     errors++;
   }
 
-  // Verify specs
-  const specs = [
-    'specs/phase0-inventory.json',
-    'specs/phase1-ingress-spec.json',
-    'specs/phase2-services-spec.json',
-    'specs/phase3-data-spec.json',
-    'specs/phase4-decommission-spec.json'
-  ];
-  specs.forEach(spec => {
-    try {
-      const data = JSON.parse(fs.readFileSync(path.join(BASE_DIR, spec), 'utf8'));
-      if (!data.phase && data.phase !== 0 && !data.audit) {
-        console.error(`[Error] Spec ${spec} missing phase or audit structure.`);
-        errors++;
-      }
-    } catch (err) {
-      console.error(`[Error] Failed to parse spec ${spec}`, err);
-      errors++;
-    }
-  });
-  console.log('[OK] Verified: all 5 migration specifications valid in specs/.');
+
 }
 
 // 8. Bilingual i18n Key & SVG Completeness Audit

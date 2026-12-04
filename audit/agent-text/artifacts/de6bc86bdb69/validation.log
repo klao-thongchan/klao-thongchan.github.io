@@ -1,0 +1,367 @@
+[Contracts] PASS (0 errors)
+[Verification] Starting production environment check...
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/index.html
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/capabilities/index.html
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/cv/index.html
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/404.html
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/robots.txt
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/sitemap.xml
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/version.json
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/assets/capabilities/ai-agentic-pipeline.svg
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/assets/capabilities/ai-agentic-pipeline-th.svg
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/assets/capabilities/ml-segmentation-analytics.svg
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/assets/capabilities/ml-segmentation-analytics-th.svg
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/assets/capabilities/product-launch-ecosystem.svg
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/assets/capabilities/product-launch-ecosystem-th.svg
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/assets/capabilities/zero-trust-architecture.svg
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/assets/capabilities/zero-trust-architecture-th.svg
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/edge/nginx-ingress.conf
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/edge/cloudflare-worker.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/services/server.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/services/server.test.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/services/Dockerfile
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/services/docker-compose.yml
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/services/data/db.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/services/data/db.test.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/css/portfolio.css
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/cursor-field.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/vendor/three-field.min.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/css/site.css
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/css/components.css
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/css/print.css
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/css/tailwind.css
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/app.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/capabilities.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/i18n.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/i18n-data.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/analytics.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/theme.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/navigation.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/timeline.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/project-filter.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/utilities.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/version-meta.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/cv/css/cv.css
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/cv/js/cv.js
+[OK] References verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/index.html
+[OK] References verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/capabilities/index.html
+[OK] References verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/cv/index.html
+[OK] References verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/index.html
+[OK] References verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/capabilities/index.html
+[OK] References verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/cv/index.html
+[OK] References verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/404.html
+[OK] References verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/app.js
+[OK] References verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/capabilities.js
+[OK] References verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/theme.js
+[OK] References verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/i18n.js
+[OK] References verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/i18n-data.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/app.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/capabilities.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/i18n.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/i18n-data.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/cursor-field.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/analytics.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/theme.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/navigation.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/timeline.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/project-filter.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/utilities.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/js/version-meta.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/cv/js/cv.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/edge/cloudflare-worker.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/services/server.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/services/server.test.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/services/data/db.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/services/data/db.test.js
+[Production Audit] Auditing production environment for legacy vectors & PHP immunity...
+[OK] Verified: zero PHP/CGI/dynamic scripts in production paths.
+[OK] Verified: zero dynamic code execution patterns across production JS assets.
+[Production Audit] Auditing Edge Ingress configurations...
+[OK] Verified: nginx-ingress.conf contains edge security, GA4 CSP, and anti-PHP rules.
+[OK] Verified: cloudflare-worker.js contains edge filtering logic.
+[Production Audit] Auditing LTS Core Services and Data Layer in-process...
+[OK] Verified: Production LTS Services in-process security tests passed.
+[OK] Verified: Production Data Layer in-process parameterized SQL tests passed.
+[i18n Audit] Verifying Thai/English localization key coverage across production HTML files...
+[OK] Verified: 566 localization attributes across Portfolio, Capabilities, and CV resolve to Thai translations.
+[GA4 Audit] Auditing Google Analytics 4 production configuration, CSP, and DOM attributes...
+[OK] Verified: js/analytics.js configures production environment tagging (debug_mode disabled in prod).
+[OK] Verified: 404.html remains zero-script with no GA4 loaders.
+[OK] Verified: 3 tracked pages, 83 event attributes, 221 parameter attributes, and sitemap.xml pass production GA4 & SEO checks.
+
+[Verification] SUCCESS! All checks passed, production environment is isolated, hardened, and complete.
+[Verification] Starting staging environment security & isolation check...
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/index.html
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/capabilities/index.html
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/cv/index.html
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/404.html
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/css/portfolio.css
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/assets/capabilities/ai-agentic-pipeline.svg
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/assets/capabilities/ai-agentic-pipeline-th.svg
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/assets/capabilities/ml-segmentation-analytics.svg
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/assets/capabilities/ml-segmentation-analytics-th.svg
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/assets/capabilities/product-launch-ecosystem.svg
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/assets/capabilities/product-launch-ecosystem-th.svg
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/assets/capabilities/zero-trust-architecture.svg
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/assets/capabilities/zero-trust-architecture-th.svg
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/version.json
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/edge/nginx-ingress.conf
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/edge/cloudflare-worker.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/services/server.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/services/server.test.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/services/Dockerfile
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/services/docker-compose.test.yml
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/services/data/db.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/services/data/db.test.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/js/app.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/js/capabilities.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/js/i18n.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/js/i18n-data.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/js/cursor-field.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/js/vendor/three-field.min.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/js/analytics.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/js/theme.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/js/utilities.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/js/version-meta.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/cv/css/cv.css
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/cv/js/cv.js
+[OK] CSP meta-tag verified in index.html
+[OK] Referrer-Policy meta-tag verified in index.html
+[OK] Robots noindex meta-tag verified in index.html
+[OK] CSP meta-tag verified in capabilities/index.html
+[OK] Referrer-Policy meta-tag verified in capabilities/index.html
+[OK] Robots noindex meta-tag verified in capabilities/index.html
+[OK] CSP meta-tag verified in cv/index.html
+[OK] Referrer-Policy meta-tag verified in cv/index.html
+[OK] Robots noindex meta-tag verified in cv/index.html
+[OK] CSP meta-tag verified in 404.html
+[OK] Referrer-Policy meta-tag verified in 404.html
+[OK] Robots noindex meta-tag verified in 404.html
+[OK] Verified: zero inline styles in cv/index.html
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/js/app.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/js/capabilities.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/js/i18n.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/js/i18n-data.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/js/cursor-field.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/js/analytics.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/js/theme.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/js/utilities.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/js/version-meta.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/cv/js/cv.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/edge/cloudflare-worker.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/services/server.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/services/server.test.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/services/data/db.js
+[OK] Syntax and import paths verified in: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/services/data/db.test.js
+[Phase 0 Audit] Auditing test environment for legacy vectors & PHP immunity...
+[OK] Verified: zero PHP/CGI/dynamic scripts in test environment.
+[OK] Verified: zero dynamic code execution patterns across test JS assets.
+[OK] Verified: test theme isolation key "klao:test:theme" enforced.
+[OK] Verified: test language isolation key "klao:test:lang" enforced.
+[Phase 1 Audit] Auditing Edge Façade & Zero-Trust Ingress configurations...
+[OK] Verified: test/404.html has zero-script CSP policy.
+[OK] Verified: nginx-ingress.conf contains anti-PHP and CGI argument injection blocking rules.
+[OK] Verified: cloudflare-worker.js contains edge filtering logic and security header injection.
+[Phase 2 Audit] Auditing Phase 2 LTS Core Services & Hardening...
+[OK] Verified: LTS Service in-process Unit & Security Test Suite passed.
+[OK] Verified: Dockerfile enforces non-root user and Node.js 22 LTS runtime.
+[OK] Verified: docker-compose.test.yml contains read_only filesystem and privilege isolation.
+[Phase 3 Audit] Auditing Phase 3 Data Layer & SQL Injection Defenses...
+[OK] Verified: Data Layer in-process unit & SQL injection immunity test passed.
+[OK] Verified: db.js implements parameterized prepared statements.
+[Phase 4 Audit] Auditing Legacy Decommissioning & Repository Hygiene...
+[OK] Verified: zero legacy debris remaining in active staging asset directories.
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/legacy_archive/tailwind.config.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/legacy_archive/css/tailwind.css
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/legacy_archive/css/tailwind-input.css
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/legacy_archive/css/site.css
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/legacy_archive/css/components.css
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/legacy_archive/css/print.css
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/legacy_archive/js/navigation.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/legacy_archive/js/timeline.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/legacy_archive/js/project-filter.js
+[OK] File exists: /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/legacy_archive/js/recruiter-view.js
+[i18n Audit] Verifying Thai/English localization key coverage across test HTML files...
+[OK] Verified: 567 localization attributes across Portfolio, Capabilities, and CV resolve to Thai translations.
+[GA4 Audit] Auditing Google Analytics 4 configuration, CSP, and DOM attributes...
+[OK] Verified: js/analytics.js enforces test isolation (environment="test", debug_mode=true).
+[OK] Verified: test/404.html remains zero-script with no GA4 loaders.
+[OK] Verified: 3 tracked pages, 84 event attributes, and 224 parameter attributes pass GA4 schema, CSP, and PII checks.
+
+[Verification] SUCCESS! All security checks passed. Staging environment is isolated and fully hardened.
+▶ repository contracts reject regressions on discovered artifacts
+  ✔ new JavaScript files get a real parser check (1114.220875ms)
+  ✔ new pages are discovered without editing a file allowlist (11.37775ms)
+  ✔ canonical URLs cannot silently point at preview (10.478208ms)
+  ✔ OpenGraph URL follows canonical route (10.623583ms)
+  ✔ 404 scripts fail even if analytics is absent (10.4645ms)
+  ✔ 404 references work at arbitrary URL depths (12.118667ms)
+  ✔ retired assets cannot be reintroduced by a valid local path (10.937833ms)
+  ✔ production never imports staging preferences (10.086167ms)
+  ✔ staging never imports production preferences (9.797041ms)
+  ✔ preview versions stay independent and synchronized (9.818792ms)
+  ✔ metadata cannot drift from the release manifest (9.91425ms)
+  ✔ missing translations fail before a page renders English fallback (10.024541ms)
+  ✔ shared bilingual API keys must agree (12.459917ms)
+  ✔ sitemap includes every public route exactly once (10.486292ms)
+  ✔ general crawling cannot index staging (10.317791ms)
+  ✔ training preference remains a distinct group (10.165333ms)
+  ✔ new markup analytics events must pass the live allowlist (10.039584ms)
+  ✔ new markup analytics parameters must pass the live allowlist (10.199541ms)
+  ✔ PII is rejected before analytics redaction is needed (9.924042ms)
+✔ repository contracts reject regressions on discovered artifacts (2436.652292ms)
+▶ js/analytics.js: actual tracking obeys privacy and environment contracts
+  ✔ route boundary /test (0.406ms)
+  ✔ route boundary /test/ (0.299959ms)
+  ✔ route boundary /test/cv/ (0.32075ms)
+  ✔ route boundary / (0.354666ms)
+  ✔ route boundary /cv/ (0.354167ms)
+  ✔ route boundary /testing (0.340291ms)
+  ✔ route boundary /testimonials/ (0.314834ms)
+  ✔ PII, markup, URL tokens, nested payloads and unknown keys cannot leak (0.373875ms)
+✔ js/analytics.js: actual tracking obeys privacy and environment contracts (3.023083ms)
+▶ test/js/analytics.js: actual tracking obeys privacy and environment contracts
+  ✔ route boundary /test (0.269542ms)
+  ✔ route boundary /test/ (0.294333ms)
+  ✔ route boundary /test/cv/ (0.290167ms)
+  ✔ route boundary / (0.259834ms)
+  ✔ route boundary /cv/ (0.271625ms)
+  ✔ route boundary /testing (0.268416ms)
+  ✔ route boundary /testimonials/ (0.287041ms)
+  ✔ PII, markup, URL tokens, nested payloads and unknown keys cannot leak (0.268125ms)
+✔ test/js/analytics.js: actual tracking obeys privacy and environment contracts (2.345167ms)
+▶ services/data/db.js
+  ✔ enables foreign keys and creates a required submission schema plus email lookup index (0.615125ms)
+  ✔ normalizes values and binds injection payloads in insert, id and email lookups (0.458375ms)
+  ✔ writes a corresponding audit entry with bound metadata and rejects duplicate IDs (0.218625ms)
+  ✔ missing fields fail before creating submission or audit rows (0.181209ms)
+✔ services/data/db.js (3.013667ms)
+▶ test/services/data/db.js
+  ✔ enables foreign keys and creates a required submission schema plus email lookup index (0.072625ms)
+  ✔ normalizes values and binds injection payloads in insert, id and email lookups (0.094458ms)
+  ✔ writes a corresponding audit entry with bound metadata and rejects duplicate IDs (0.103708ms)
+  ✔ missing fields fail before creating submission or audit rows (0.105708ms)
+✔ test/services/data/db.js (0.808833ms)
+▶ edge/cloudflare-worker.js
+  ✔ blocks .php before origin (10.963042ms)
+  ✔ blocks .php3 before origin (0.209459ms)
+  ✔ blocks .php4 before origin (0.14275ms)
+  ✔ blocks .php5 before origin (0.117167ms)
+  ✔ blocks .php7 before origin (0.110833ms)
+  ✔ blocks .php8 before origin (0.086875ms)
+  ✔ blocks .phtml before origin (0.088875ms)
+  ✔ blocks .phar before origin (0.462333ms)
+  ✔ blocks .cgi before origin (0.145042ms)
+  ✔ blocks .pl before origin (0.155208ms)
+  ✔ blocks .asp before origin (0.082875ms)
+  ✔ blocks .aspx before origin (0.078041ms)
+  ✔ blocks .jsp before origin (0.071084ms)
+  ✔ blocks /wp-admin before origin (0.157709ms)
+  ✔ blocks /wp-content before origin (0.109583ms)
+  ✔ blocks /wp-includes before origin (0.054667ms)
+  ✔ blocks /xmlrpc.php before origin (0.057917ms)
+  ✔ blocks /core/install.php before origin (0.048ms)
+  ✔ blocks /phpmyadmin before origin (0.058208ms)
+  ✔ blocks /pma before origin (0.05725ms)
+  ✔ blocks /adminer before origin (0.042625ms)
+  ✔ blocks /.env before origin (0.042708ms)
+  ✔ blocks /.git before origin (0.043542ms)
+  ✔ rejects query -d+allow_url_include before origin (0.102584ms)
+  ✔ rejects query -d+auto_prepend_file before origin (0.060125ms)
+  ✔ rejects query allow_url_include before origin (0.046041ms)
+  ✔ rejects query auto_prepend_file before origin (0.038667ms)
+  ✔ rejects query php://input before origin (0.044875ms)
+  ✔ rejects query php://filter before origin (0.048083ms)
+  ✔ preserves safe origin status, body and unrelated headers while overriding security headers (0.491875ms)
+✔ edge/cloudflare-worker.js (15.52225ms)
+▶ test/edge/cloudflare-worker.js
+  ✔ blocks .php before origin (0.11075ms)
+  ✔ blocks .php3 before origin (0.046542ms)
+  ✔ blocks .php4 before origin (0.053167ms)
+  ✔ blocks .php5 before origin (0.049709ms)
+  ✔ blocks .php7 before origin (0.449167ms)
+  ✔ blocks .php8 before origin (0.064875ms)
+  ✔ blocks .phtml before origin (0.063209ms)
+  ✔ blocks .phar before origin (0.044417ms)
+  ✔ blocks .cgi before origin (0.041458ms)
+  ✔ blocks .pl before origin (0.053292ms)
+  ✔ blocks .asp before origin (0.034791ms)
+  ✔ blocks .aspx before origin (0.042542ms)
+  ✔ blocks .jsp before origin (0.035333ms)
+  ✔ blocks /wp-admin before origin (0.048417ms)
+  ✔ blocks /wp-content before origin (0.046875ms)
+  ✔ blocks /wp-includes before origin (0.038167ms)
+  ✔ blocks /xmlrpc.php before origin (0.033208ms)
+  ✔ blocks /core/install.php before origin (0.033375ms)
+  ✔ blocks /phpmyadmin before origin (0.031583ms)
+  ✔ blocks /pma before origin (0.030958ms)
+  ✔ blocks /adminer before origin (0.031167ms)
+  ✔ blocks /.env before origin (0.03525ms)
+  ✔ blocks /.git before origin (0.036292ms)
+  ✔ rejects query -d+allow_url_include before origin (0.036334ms)
+  ✔ rejects query -d+auto_prepend_file before origin (0.038833ms)
+  ✔ rejects query allow_url_include before origin (0.032875ms)
+  ✔ rejects query auto_prepend_file before origin (0.033458ms)
+  ✔ rejects query php://input before origin (0.039458ms)
+  ✔ rejects query php://filter before origin (0.036833ms)
+  ✔ preserves safe origin status, body and unrelated headers while overriding security headers (0.111458ms)
+✔ test/edge/cloudflare-worker.js (2.353417ms)
+✔ offline vendor check succeeds without npm on PATH and the default command does not replace artifacts (59.971667ms)
+✔ offline integrity check rejects a changed production bundle (28.211625ms)
+✔ offline integrity check rejects a changed preview entry (28.109875ms)
+(node:74769) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/services/data/db.test.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Phase 3 Test] Running Data Layer & SQL Injection Immunity Test Suite...
+[OK] Normal insertion and lookup passed.
+[OK] SQL Injection resistance verified: queries strictly parameterized.
+[OK] Shadow data consistency protocol verified.
+✔ services/data/db.test.js (31.906166ms)
+(node:74770) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/services/server.test.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Phase 2 Test] Running LTS Service Unit & Security Test Suite...
+[OK] Token signing and verification passed.
+[OK] Forged token signature & unsupported algorithm rejection passed.
+[OK] Schema validation & prototype pollution defense passed.
+[OK] Webhook cryptographic signature verification passed.
+✔ services/server.test.js (39.058083ms)
+(node:74771) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/services/data/db.test.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Phase 3 Test] Running Data Layer & SQL Injection Immunity Test Suite...
+[OK] Normal insertion and lookup passed.
+[OK] SQL Injection resistance verified: queries strictly parameterized.
+[OK] Shadow data consistency protocol verified.
+✔ test/services/data/db.test.js (31.235917ms)
+(node:74772) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/services/server.test.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Phase 2 Test] Running LTS Service Unit & Security Test Suite...
+[OK] Token signing and verification passed.
+[OK] Forged token signature & unsupported algorithm rejection passed.
+[OK] Schema validation & prototype pollution defense passed.
+[OK] Webhook cryptographic signature verification passed.
+✔ test/services/server.test.js (38.4005ms)
+ℹ tests 117
+ℹ suites 0
+ℹ pass 117
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2485.531208
+npm notice run test
+npm notice run node scripts/check-contracts.js && node verify_prod.js && node test/verify.js && node --test scripts/*.test.js scripts/contracts/*.test.mjs services/server.test.js services/data/db.test.js test/services/server.test.js test/services/data/db.test.js
+(node:74762) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/services/server.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:74763) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/test/services/server.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/var/folders/6x/4h1llfld4v3036d02x78n0wc0000gn/T/agent-text-ablation-1agD6a/de6bc86bdb69/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

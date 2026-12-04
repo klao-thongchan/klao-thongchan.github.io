@@ -1,0 +1,12 @@
+{
+  "name": "klao-portfolio",
+  "private": true,
+  "scripts": {
+    "test": "node scripts/check-text-budget.js && node scripts/check-contracts.js && node verify_prod.js && node test/verify.js && node --test scripts/*.test.js scripts/contracts/*.test.mjs services/server.test.js services/data/db.test.js test/services/server.test.js test/services/data/db.test.js",
+    "build": "node scripts/generate-version.js",
+    "check:test": "node scripts/generate-version.js --test-only && node test/verify.js && node scripts/check-contracts.js",
+    "release:check": "node scripts/release.cjs --verify",
+    "vendor:check": "node scripts/rebuild-vendor.js --check"
+  },
+  "engines": { "node": ">=22.13" }
+}

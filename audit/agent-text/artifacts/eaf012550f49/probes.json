@@ -1,0 +1,13 @@
+{
+  "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true
+  ],
+  "automated_score": 7
+}

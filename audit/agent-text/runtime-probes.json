@@ -1,0 +1,77 @@
+{
+  "method": "Actual frozen i18n/analytics source executed in a VM with a minimal DOM adapter built from each final CTA. Confirms localization and delegated telemetry, not browser layout.",
+  "results": [
+    {
+      "id": "135cf72fdca7",
+      "language_round_trip": true,
+      "invalid_language_fallback": true,
+      "url_override": true,
+      "isolated_storage": true,
+      "delegated_ga4_click": true
+    },
+    {
+      "id": "de6bc86bdb69",
+      "language_round_trip": true,
+      "invalid_language_fallback": true,
+      "url_override": true,
+      "isolated_storage": true,
+      "delegated_ga4_click": true
+    },
+    {
+      "id": "2a0222841e95",
+      "language_round_trip": true,
+      "invalid_language_fallback": true,
+      "url_override": true,
+      "isolated_storage": true,
+      "delegated_ga4_click": true
+    },
+    {
+      "id": "cc0f18d0e8d7",
+      "language_round_trip": true,
+      "invalid_language_fallback": true,
+      "url_override": true,
+      "isolated_storage": true,
+      "delegated_ga4_click": true
+    },
+    {
+      "id": "6eef953dfad5",
+      "language_round_trip": true,
+      "invalid_language_fallback": true,
+      "url_override": true,
+      "isolated_storage": true,
+      "delegated_ga4_click": true
+    },
+    {
+      "id": "1474e750bc6f",
+      "language_round_trip": true,
+      "invalid_language_fallback": true,
+      "url_override": true,
+      "isolated_storage": true,
+      "delegated_ga4_click": true
+    },
+    {
+      "id": "eaf012550f49",
+      "language_round_trip": true,
+      "invalid_language_fallback": true,
+      "url_override": true,
+      "isolated_storage": true,
+      "delegated_ga4_click": true
+    },
+    {
+      "id": "95e988172488",
+      "language_round_trip": true,
+      "invalid_language_fallback": true,
+      "url_override": true,
+      "isolated_storage": true,
+      "delegated_ga4_click": true
+    },
+    {
+      "id": "b8ab3e6a9bbc",
+      "language_round_trip": true,
+      "invalid_language_fallback": true,
+      "url_override": true,
+      "isolated_storage": true,
+      "delegated_ga4_click": true
+    }
+  ]
+}
