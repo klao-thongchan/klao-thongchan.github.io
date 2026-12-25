@@ -753,6 +753,62 @@ async function auditPhase4Decommissioning() {
     errors++;
   }
 
+  // 13. UI Layout & Glossary Standard Audit (enforces AGENTS.md inline-flow rules)
+  try {
+    console.log('[UI Standard Audit] Verifying diagram-steps inline-flow wrapping and glossary CSS rules...');
+    const stepStructureRegex = /^\s*<strong>[\s\S]*?<\/strong>\s*<p>[\s\S]+?<\/p>\s*<code>[\s\S]*?<\/code>\s*$/;
+    const olRegex = /<ol\b[^>]*class=["'][^"']*\bdiagram-steps\b[^"']*["'][^>]*>([\s\S]*?)<\/ol>/gi;
+    const liRegex = /<li\b[^>]*>([\s\S]*?)<\/li>/gi;
+    let htmlStepsChecked = 0;
+
+    for (const htmlFile of [INDEX_HTML, CAPABILITIES_INDEX_HTML, DOCS_INDEX_HTML]) {
+      const html = fs.readFileSync(htmlFile, 'utf8');
+      const rel = path.relative(BASE_DIR, htmlFile);
+      let olMatch;
+      olRegex.lastIndex = 0;
+      while ((olMatch = olRegex.exec(html)) !== null) {
+        let liMatch;
+        liRegex.lastIndex = 0;
+        while ((liMatch = liRegex.exec(olMatch[1])) !== null) {
+          htmlStepsChecked++;
+          if (!stepStructureRegex.test(liMatch[1])) {
+            console.error(`[UI Standard Error] .diagram-steps <li> in ${rel} must use <strong>...</strong><p>...</p><code>...</code> with no bare prose text: ${liMatch[1].slice(0, 80)}`);
+            errors++;
+          }
+        }
+      }
+    }
+
+    const { TRANSLATIONS } = await import('./js/i18n-data.js');
+    let thStepsChecked = 0;
+    for (const ns of ['portfolio', 'capabilities', 'docs']) {
+      const dict = TRANSLATIONS.th?.[ns] || {};
+      for (const [key, val] of Object.entries(dict)) {
+        if (!/_step[1-4]$/.test(key)) continue;
+        thStepsChecked++;
+        if (typeof val !== 'string' || !stepStructureRegex.test(val)) {
+          console.error(`[UI Standard Error] TRANSLATIONS.th.${ns}.${key} must use <strong>...</strong><p>...</p><code>...</code> with no bare prose text.`);
+          errors++;
+        }
+      }
+    }
+
+    for (const cssRel of ['css/portfolio.css', 'cv/css/cv.css']) {
+      const css = fs.readFileSync(path.join(BASE_DIR, cssRel), 'utf8');
+      const termBlocks = [...css.matchAll(/\.glossary-term\s*\{([^}]*)\}/g)];
+      const hasInherit = termBlocks.some(m => /text-align\s*:\s*inherit\b/.test(m[1]));
+      if (!hasInherit) {
+        console.error(`[UI Standard Error] .glossary-term in ${cssRel} must set text-align: inherit.`);
+        errors++;
+      }
+    }
+
+    console.log(`[OK] Verified: ${htmlStepsChecked} HTML .diagram-steps items, ${thStepsChecked} Thai i18n step strings, and .glossary-term text-align rules.`);
+  } catch (err) {
+    console.error('[UI Standard Error] Failed UI layout standard audit:', err);
+    errors++;
+  }
+
   // Summary
   if (errors > 0) {
     console.error(`\n[Verification] FAILED with ${errors} error(s). Please review logs.`);

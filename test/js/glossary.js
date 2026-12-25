@@ -365,8 +365,17 @@ export function enhanceTerms(scopeSelector = activeScopeSelector) {
         frag.append(document.createTextNode(text.slice(lastIndex)));
       }
 
-      if (textNode.parentNode) {
-        textNode.parentNode.replaceChild(frag, textNode);
+      const parent = textNode.parentElement;
+      if (parent) {
+        const parentDisplay = window.getComputedStyle(parent).display;
+        if (/^(?:inline-)?(?:flex|grid)$/.test(parentDisplay)) {
+          const wrapper = document.createElement('span');
+          wrapper.className = 'glossary-inline-flow';
+          wrapper.append(frag);
+          parent.replaceChild(wrapper, textNode);
+        } else {
+          parent.replaceChild(frag, textNode);
+        }
       }
     });
   });

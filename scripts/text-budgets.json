@@ -2,7 +2,7 @@
   "schema_version": 1,
   "decision_evidence": "audit/agent-text/scorecard.json",
   "files": {
-    "AGENTS.md": { "max_bytes": 0, "purpose": "Selected minimal condition" },
+    "AGENTS.md": { "max_bytes": 3000, "purpose": "Repository UI standards and staging workflow rules" },
     "README.md": { "max_bytes": 400, "purpose": "Public identity and live links" },
     "test/README.md": { "max_bytes": 6000, "purpose": "Staging environment documentation and changelog" }
   },

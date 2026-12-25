@@ -513,6 +513,7 @@ html[lang="th"] .section-title {
   color: inherit;
   line-height: inherit;
   display: inline;
+  text-align: inherit;
   padding: 0;
   margin: 0;
   border: 0;
