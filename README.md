@@ -6,3 +6,4 @@ Professional portfolio and printable CV of Thongchan Thananate (Klao).
 - [Capabilities](https://klao-thongchan.github.io/capabilities/)
 - [CV](https://klao-thongchan.github.io/cv/)
 - [Preview](https://klao-thongchan.github.io/test/)
+- [Test Docs](https://klao-thongchan.github.io/test/docs/)

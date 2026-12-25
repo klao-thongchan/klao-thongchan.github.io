@@ -3,8 +3,8 @@
  * Do not manually edit.
  */
 export const BUILD_META = {
-  version: "1.3.4",
+  version: "1.3.6",
   environment: "Test",
-  date: "2026.12.04",
-  commit: "c5746a3"
+  date: "2026.12.25",
+  commit: "80cd533"
 };

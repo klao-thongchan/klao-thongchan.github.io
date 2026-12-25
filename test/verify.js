@@ -13,6 +13,7 @@ const cp = require('child_process');
 const BASE_DIR = path.resolve(__dirname);
 const INDEX_HTML = path.join(BASE_DIR, 'index.html');
 const CAPABILITIES_INDEX_HTML = path.join(BASE_DIR, 'capabilities/index.html');
+const DOCS_INDEX_HTML = path.join(BASE_DIR, 'docs/index.html');
 const CV_INDEX_HTML = path.join(BASE_DIR, 'cv/index.html');
 const NOT_FOUND_HTML = path.join(BASE_DIR, '404.html');
 
@@ -33,6 +34,7 @@ function assertFileExists(filePath, description) {
 const expectedFiles = [
   INDEX_HTML,
   CAPABILITIES_INDEX_HTML,
+  DOCS_INDEX_HTML,
   CV_INDEX_HTML,
   NOT_FOUND_HTML,
   path.join(BASE_DIR, 'css/portfolio.css'),
@@ -45,6 +47,7 @@ const expectedFiles = [
   path.join(BASE_DIR, 'assets/capabilities/zero-trust-architecture.svg'),
   path.join(BASE_DIR, 'assets/capabilities/zero-trust-architecture-th.svg'),
   path.join(BASE_DIR, 'version.json'),
+  path.join(BASE_DIR, 'README.md'),
   path.join(BASE_DIR, 'edge/nginx-ingress.conf'),
   path.join(BASE_DIR, 'edge/cloudflare-worker.js'),
   path.join(BASE_DIR, 'services/server.js'),
@@ -55,8 +58,10 @@ const expectedFiles = [
   path.join(BASE_DIR, 'services/data/db.test.js'),
   path.join(BASE_DIR, 'js/app.js'),
   path.join(BASE_DIR, 'js/capabilities.js'),
+  path.join(BASE_DIR, 'js/docs.js'),
   path.join(BASE_DIR, 'js/i18n.js'),
   path.join(BASE_DIR, 'js/i18n-data.js'),
+  path.join(BASE_DIR, 'js/glossary.js'),
   path.join(BASE_DIR, 'js/cursor-field.js'),
   path.join(BASE_DIR, 'js/vendor/three-field.min.js'),
   path.join(BASE_DIR, 'js/analytics.js'),
@@ -163,6 +168,7 @@ function verifyCvNoInlineStyles() {
 
 auditHtmlSecurity(INDEX_HTML);
 auditHtmlSecurity(CAPABILITIES_INDEX_HTML);
+auditHtmlSecurity(DOCS_INDEX_HTML);
 auditHtmlSecurity(CV_INDEX_HTML);
 auditHtmlSecurity(NOT_FOUND_HTML);
 verifyCvNoInlineStyles();
@@ -192,7 +198,7 @@ function verifyLocalHtmlReferences(htmlPath) {
   }
 }
 
-[INDEX_HTML, CAPABILITIES_INDEX_HTML, CV_INDEX_HTML, NOT_FOUND_HTML].forEach(verifyLocalHtmlReferences);
+[INDEX_HTML, CAPABILITIES_INDEX_HTML, DOCS_INDEX_HTML, CV_INDEX_HTML, NOT_FOUND_HTML].forEach(verifyLocalHtmlReferences);
 
 // 5. Simple JS Import syntax check
 function verifyJsSyntax(jsPath) {
@@ -220,8 +226,10 @@ function verifyJsSyntax(jsPath) {
 const jsFiles = [
   path.join(BASE_DIR, 'js/app.js'),
   path.join(BASE_DIR, 'js/capabilities.js'),
+  path.join(BASE_DIR, 'js/docs.js'),
   path.join(BASE_DIR, 'js/i18n.js'),
   path.join(BASE_DIR, 'js/i18n-data.js'),
+  path.join(BASE_DIR, 'js/glossary.js'),
   path.join(BASE_DIR, 'js/cursor-field.js'),
   path.join(BASE_DIR, 'js/analytics.js'),
   path.join(BASE_DIR, 'js/theme.js'),
@@ -568,6 +576,7 @@ async function auditPhase4Decommissioning() {
     const pagesToCheck = [
       { file: INDEX_HTML, ns: 'portfolio' },
       { file: CAPABILITIES_INDEX_HTML, ns: 'capabilities' },
+      { file: DOCS_INDEX_HTML, ns: 'docs' },
       { file: CV_INDEX_HTML, ns: 'cv' }
     ];
 
@@ -593,7 +602,45 @@ async function auditPhase4Decommissioning() {
     }
 
     assert.ok(totalKeysChecked > 150, `Expected >150 localized DOM keys, found ${totalKeysChecked}`);
-    console.log(`[OK] Verified: ${totalKeysChecked} localization attributes across Portfolio, Capabilities, and CV resolve to Thai translations.`);
+    console.log(`[OK] Verified: ${totalKeysChecked} localization attributes across Portfolio, Capabilities, Docs, and CV resolve to Thai translations.`);
+
+    // Check zero occurrences of "ผม" in Thai dictionary
+    const findPronoun = (obj, prefix = '') => {
+      for (const [k, v] of Object.entries(obj)) {
+        const keyPath = prefix ? `${prefix}.${k}` : k;
+        if (typeof v === 'string' && v.includes('ผม')) {
+          console.error(`[i18n Error] Disallowed pronoun "ผม" found in TRANSLATIONS.th.${keyPath}`);
+          errors++;
+        } else if (v && typeof v === 'object') {
+          findPronoun(v, keyPath);
+        }
+      }
+    };
+    findPronoun(TRANSLATIONS.th);
+    console.log('[OK] Verified: zero "ผม" occurrences in TRANSLATIONS.th.');
+
+    // Audit bilingual technical glossary dictionary
+    const { GLOSSARY } = await import('./js/glossary.js');
+    for (const requiredTerm of ['RACI', 'L10n', 'MNP', 'CDN']) {
+      if (!Object.hasOwn(GLOSSARY, requiredTerm)) {
+        console.error(`[Glossary Error] Missing required glossary term "${requiredTerm}" in js/glossary.js`);
+        errors++;
+      }
+    }
+    const glossaryEntries = Object.entries(GLOSSARY);
+    for (const [term, entry] of glossaryEntries) {
+      for (const field of ['full', 'en', 'th']) {
+        if (typeof entry?.[field] !== 'string' || entry[field].trim().length === 0) {
+          console.error(`[Glossary Error] Empty "${field}" text for glossary term "${term}"`);
+          errors++;
+        }
+      }
+      if (entry?.th?.includes('ผม')) {
+        console.error(`[Glossary Error] Disallowed pronoun "ผม" found in GLOSSARY.${term}.th`);
+        errors++;
+      }
+    }
+    console.log(`[OK] Verified: ${glossaryEntries.length} bilingual technical glossary terms pass completeness and pronoun-free checks.`);
   } catch (err) {
     console.error('[i18n Error] Failed i18n localization completeness check:', err);
     errors++;
@@ -634,7 +681,7 @@ async function auditPhase4Decommissioning() {
     }
 
     // B. Verify tracked pages load gtag.js & analytics.js exactly once and allow GA4 endpoints in CSP
-    const trackedPages = [INDEX_HTML, CAPABILITIES_INDEX_HTML, CV_INDEX_HTML];
+    const trackedPages = [INDEX_HTML, CAPABILITIES_INDEX_HTML, DOCS_INDEX_HTML, CV_INDEX_HTML];
     const emailPattern = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/;
     const phonePattern = /(?:\+?\d{1,4}[-.\s]?)?(?:\(?\d{2,3}\)?[-.\s]?\d{3}[-.\s]?\d{4})/;
     let totalEventsAudited = 0;

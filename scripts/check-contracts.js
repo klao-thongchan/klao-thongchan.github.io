@@ -149,7 +149,7 @@ async function checkContracts(root, { syntax = true } = {}) {
       if (!/^\d{4}\.\d{2}\.\d{2}$/.test(metadata.date) || !/^(?:[a-f\d]{7,40}|unknown)$/.test(metadata.commit)) fail(prefix + 'js/version-meta.js', 'invalid metadata date or commit');
     } catch (error) { fail(prefix + 'js/version-meta.js', error.message); }
     if (prefix) {
-      for (const file of ['index.html', 'capabilities/index.html']) {
+      for (const file of ['index.html', 'capabilities/index.html', 'docs/index.html']) {
         const html = read(prefix + file);
         if (!/class=["'][^"']*\bpreview-bar\b/.test(html)) fail(prefix + file, 'missing preview banner');
         const fallback = /id=["']preview-version["'][^>]*>([^<]*)/.exec(html)?.[1];
@@ -165,7 +165,7 @@ async function checkContracts(root, { syntax = true } = {}) {
         if (JSON.stringify(english) !== JSON.stringify(thai)) fail(prefix + 'js/i18n-data.js', `EN/TH keys differ in ${namespace}`);
       }
       for (const file of htmlFiles.filter(file => file.startsWith('test/') === Boolean(prefix) && !file.endsWith('404.html'))) {
-        const namespace = file.includes('/cv/') || file.startsWith('cv/') ? 'cv' : file.includes('capabilities/') ? 'capabilities' : 'portfolio';
+        const namespace = file.includes('/cv/') || file.startsWith('cv/') ? 'cv' : file.includes('capabilities/') ? 'capabilities' : file.includes('docs/') ? 'docs' : 'portfolio';
         for (const tag of tags(read(file), '[a-z][a-z0-9:-]*')) {
           for (const attribute of ['data-i18n', 'data-i18n-html', 'data-i18n-aria-label', 'data-i18n-alt']) {
             const key = tag[attribute];

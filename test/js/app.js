@@ -3,6 +3,7 @@ import { BUILD_META } from './version-meta.js';
 import { initTheme } from './theme.js';
 import { initCurrentYear, initVersionIndicator } from './utilities.js';
 import { initI18n, getPerspectiveDescription, syncLocalizedThemeLabel } from './i18n.js';
+import { initGlossary } from './glossary.js';
 
 const perspectives = {
   all: { order: ['launch', 'analytics', 'ai'] },
@@ -14,6 +15,7 @@ initTheme();
 initCurrentYear();
 initVersionIndicator();
 initI18n('portfolio');
+initGlossary();
 
 document.getElementById('preview-version').textContent = `Portfolio / ${BUILD_META.version}`;
 const themeButton = document.querySelector('.theme-toggle');
