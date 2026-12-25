@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>404 — Page Not Found / ไม่พบหน้าที่คุณต้องการ | Test Environment</title>
+<title>404 — Page Not Found / ไม่พบหน้าเว็บนี้ | Test Environment</title>
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests;">
 <link rel="icon" href="../assets/img/favicon/favicon.svg" type="image/svg+xml">
@@ -14,13 +14,13 @@
   <div class="case-top"><span class="case-number">404</span><p class="eyebrow">Zero-Trust Ingress · Resource Not Found / ไม่พบหน้าเว็บ</p></div>
   <div class="case-intro">
     <div>
-      <h3>The requested resource does not exist.<br><span lang="th">ไม่พบหน้าเว็บหรือทรัพยากรที่คุณร้องขอ</span></h3>
+      <h3>The requested resource does not exist.<br><span lang="th">ไม่พบหน้าเว็บหรือไฟล์ที่คุณเรียกดู</span></h3>
       <p>This staging environment operates on an immutable, static architecture with strict edge ingress filtering. Dynamic PHP scripts, CGI endpoints, and unmapped routes are permanently disabled.</p>
-      <p lang="th">สภาพแวดล้อมทดสอบนี้ทำงานบนสถาปัตยกรรมแบบ Static ที่มีการคัดกรองความปลอดภัยระดับ Edge อย่างเข้มงวด สคริปต์ PHP, CGI Endpoints และเส้นทางที่ไม่ได้กำหนดไว้ถูกปิดกั้นอย่างถาวร</p>
+      <p lang="th">หน้าเว็บทดสอบนี้ทำงานแบบ Static ทั้งหมด พร้อมระบบกรองความปลอดภัยที่ Edge โดยปิดกั้นสคริปต์ PHP, CGI และลิงก์ที่ไม่ได้กำหนดไว้ทั้งหมด</p>
     </div>
     <div class="result">
       <strong>Zero PHP Runtime</strong>
-      <span>Interpreter vectors unmapped · ปิดกั้นช่องโหว่ระดับ Runtime</span>
+      <span>Interpreter vectors unmapped · ไม่มีการรัน PHP/CGI</span>
     </div>
   </div>
   <div class="hero-actions">
