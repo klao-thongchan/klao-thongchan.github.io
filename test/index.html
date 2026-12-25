@@ -27,39 +27,11 @@
  <div class="diagram-box">
   <div class="diagram-box-header"><h4 data-i18n="case1_diag_h4">DIAGRAM OF WORK · THAI MARKET LAUNCH &amp; 3P PAYMENT ARCHITECTURE</h4><span data-i18n="case1_diag_span">Signed IP → Localization &amp; Infra → 3P Payment Rails → Live Release</span></div>
   <figure class="diagram-figure">
-   <div class="diagram-svg-wrap">
-    <svg class="diagram-svg" viewBox="0 0 920 150" role="img" aria-labelledby="main-diag-launch-title">
-     <title id="main-diag-launch-title" data-i18n="case1_svg_title">Work diagram for Ash Echoes Thailand launch: 1. Launch Scope and Milestones, 2. Localization, Web Portal and CDN Setup, 3. Third-Party Payment Integration, 4. Cross-Team UAT and Thai Release</title>
-     <rect x="8" y="18" width="200" height="114" rx="8" fill="#152a26" stroke="#36584f" stroke-width="1.5"/>
-     <text x="24" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 01 · SCOPING</text>
-     <text x="24" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="case1_svg_s1_title">Launch Requirements</text>
-     <text x="24" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="case1_svg_s1_l1">Post-signing roadmap,</text>
-     <text x="24" y="104" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="case1_svg_s1_l2">compliance &amp; partner RACI</text>
-     <path d="M208 75 L240 75" stroke="#7fd1ae" stroke-width="2"/><polygon points="240,75 232,70 232,80" fill="#7fd1ae"/>
-     <rect x="244" y="18" width="200" height="114" rx="8" fill="#152a26" stroke="#36584f" stroke-width="1.5"/>
-     <text x="260" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 02 · PLATFORM</text>
-     <text x="260" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="case1_svg_s2_title">L10n + Infrastructure</text>
-     <text x="260" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="case1_svg_s2_l1">Thai localization, official</text>
-     <text x="260" y="104" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="case1_svg_s2_l2">website, MNP, CDN &amp; GA4</text>
-     <path d="M444 75 L476 75" stroke="#7fd1ae" stroke-width="2"/><polygon points="476,75 468,70 468,80" fill="#7fd1ae"/>
-     <rect x="480" y="18" width="200" height="114" rx="8" fill="#1c3832" stroke="#7fd1ae" stroke-width="1.5"/>
-     <text x="496" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 03 · MONETIZATION</text>
-     <text x="496" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="case1_svg_s3_title">3P Payment Gateway</text>
-     <text x="496" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="case1_svg_s3_l1">Direct top-up &amp; webhooks</text>
-     <text x="496" y="104" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="case1_svg_s3_l2">to reduce platform fees</text>
-     <path d="M680 75 L712 75" stroke="#7fd1ae" stroke-width="2"/><polygon points="712,75 704,70 704,80" fill="#7fd1ae"/>
-     <rect x="716" y="18" width="196" height="114" rx="8" fill="#152a26" stroke="#a5dc9d" stroke-width="1.5"/>
-     <text x="732" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 04 · RELEASE</text>
-     <text x="732" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="case1_svg_s4_title">UAT &amp; Market Launch</text>
-     <text x="732" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="case1_svg_s4_l1">Cross-team readiness &amp;</text>
-     <text x="732" y="104" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" data-i18n="case1_svg_s4_l2">Thai release delivered</text>
-    </svg>
-   </div>
    <ol class="diagram-steps" aria-label="Work overview" data-i18n-aria-label="case1_steps_aria">
-    <li data-i18n-html="case1_step1"><strong>1. Launch Requirements</strong>Scoped technical, regulatory, and market readiness after title signing.<code>PRD · Milestone Governance</code></li>
-    <li data-i18n-html="case1_step2"><strong>2. L10n + Infrastructure</strong>Set up AI-assisted Thai localization, MNP, official web portal, CDN, and GA4.<code>CDN · MNP · GA4 · L10n</code></li>
-    <li data-i18n-html="case1_step3"><strong>3. 3P Payment Rails</strong>Integrated third-party payment channels to reduce platform fee dependence.<code>Payment APIs · Webhooks</code></li>
-    <li data-i18n-html="case1_step4"><strong>4. Release &amp; Live Ops</strong>Aligned internal teams and external partners through UAT to commercial launch.<code>Cross-Team UAT · Go-Live</code></li>
+    <li data-stage="STEP 01 · SCOPING" data-i18n-html="case1_step1"><strong>1. Launch Requirements</strong>Scoped technical, regulatory, and market readiness after title signing.<code>PRD · RACI · Milestones</code></li>
+    <li data-stage="STEP 02 · PLATFORM" data-i18n-html="case1_step2"><strong>2. L10n + Infrastructure</strong>Set up AI-assisted Thai localization, MNP, official web portal, CDN, and GA4.<code>CDN · MNP · GA4 · L10n</code></li>
+    <li data-stage="STEP 03 · MONETIZATION" data-i18n-html="case1_step3"><strong>3. 3P Payment Rails</strong>Integrated third-party payment channels to reduce platform fee dependence.<code>Payment APIs · Webhooks</code></li>
+    <li data-stage="STEP 04 · RELEASE" data-i18n-html="case1_step4"><strong>4. Release &amp; Live Ops</strong>Aligned internal teams and external partners through UAT to commercial launch.<code>Cross-Team UAT · Go-Live</code></li>
    </ol>
   </figure>
  </div>
@@ -69,39 +41,11 @@
  <div class="diagram-box">
   <div class="diagram-box-header"><h4 data-i18n="case2_diag_h4">DIAGRAM OF WORK · BEHAVIORAL ML SEGMENTATION &amp; ACQUISITION PIPELINE</h4><span data-i18n="case2_diag_span">Player Telemetry → SQL Feature Store → 9 Behavioral Clusters → Campaign Activation</span></div>
   <figure class="diagram-figure">
-   <div class="diagram-svg-wrap">
-    <svg class="diagram-svg" viewBox="0 0 920 150" role="img" aria-labelledby="main-diag-analytics-title">
-     <title id="main-diag-analytics-title" data-i18n="case2_svg_title">Work diagram for Garena ML segmentation: 1. 100M+ Player Telemetry, 2. SQL and ETL Feature Engineering, 3. 9 Behavioral Clusters in Python, 4. Campaign Targeting and 85% Lower CAC</title>
-     <rect x="8" y="18" width="200" height="114" rx="8" fill="#152a26" stroke="#36584f" stroke-width="1.5"/>
-     <text x="24" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 01 · TELEMETRY</text>
-     <text x="24" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="case2_svg_s1_title">100M+ Player Data</text>
-     <text x="24" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="case2_svg_s1_l1">Session frequency, match</text>
-     <text x="24" y="104" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="case2_svg_s1_l2">activity &amp; payment logs</text>
-     <path d="M208 75 L240 75" stroke="#7fd1ae" stroke-width="2"/><polygon points="240,75 232,70 232,80" fill="#7fd1ae"/>
-     <rect x="244" y="18" width="200" height="114" rx="8" fill="#152a26" stroke="#36584f" stroke-width="1.5"/>
-     <text x="260" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 02 · FEATURE ETL</text>
-     <text x="260" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="case2_svg_s2_title">Cohort &amp; RFM Signals</text>
-     <text x="260" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="case2_svg_s2_l1">SQL &amp; warehouse pipelines</text>
-     <text x="260" y="104" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="case2_svg_s2_l2">across PC &amp; mobile titles</text>
-     <path d="M444 75 L476 75" stroke="#7fd1ae" stroke-width="2"/><polygon points="476,75 468,70 468,80" fill="#7fd1ae"/>
-     <rect x="480" y="18" width="200" height="114" rx="8" fill="#1c3832" stroke="#7fd1ae" stroke-width="1.5"/>
-     <text x="496" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 03 · ML CLUSTERING</text>
-     <text x="496" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="case2_svg_s3_title">9 Behavioral Clusters</text>
-     <text x="496" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="case2_svg_s3_l1">Python classification by</text>
-     <text x="496" y="104" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="case2_svg_s3_l2">retention &amp; LTV velocity</text>
-     <path d="M680 75 L712 75" stroke="#7fd1ae" stroke-width="2"/><polygon points="712,75 704,70 704,80" fill="#7fd1ae"/>
-     <rect x="716" y="18" width="196" height="114" rx="8" fill="#152a26" stroke="#a5dc9d" stroke-width="1.5"/>
-     <text x="732" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 04 · ACTIVATION</text>
-     <text x="732" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="case2_svg_s4_title">Campaign Targeting</text>
-     <text x="732" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="case2_svg_s4_l1">Seed audiences &amp; offers</text>
-     <text x="732" y="104" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" data-i18n="case2_svg_s4_l2">-85% CAC · +151% LTV</text>
-    </svg>
-   </div>
    <ol class="diagram-steps" aria-label="Work overview" data-i18n-aria-label="case1_steps_aria">
-    <li data-i18n-html="case2_step1"><strong>1. Player Telemetry</strong>Aggregated gameplay, social, and monetization events across a 100M+ user base.<code>SQL · Hive · Event Logs</code></li>
-    <li data-i18n-html="case2_step2"><strong>2. Feature Engineering</strong>Modeled engagement frequency, progression pace, and purchase velocity.<code>Automated ETL · Cohorts</code></li>
-    <li data-i18n-html="case2_step3"><strong>3. 9 Behavioral Clusters</strong>Classified players into 9 actionable segments using Python ML models.<code>Python · ML Classification</code></li>
-    <li data-i18n-html="case2_step4"><strong>4. Campaign Targeting</strong>Connected segment outputs to acquisition bidding and publishing decisions.<code>-85% Acquisition Cost</code></li>
+    <li data-stage="STEP 01 · TELEMETRY" data-i18n-html="case2_step1"><strong>1. Player Telemetry</strong>Aggregated gameplay, social, and monetization events across a 100M+ user base.<code>SQL · Hive · Event Logs</code></li>
+    <li data-stage="STEP 02 · FEATURE ETL" data-i18n-html="case2_step2"><strong>2. Feature Engineering</strong>Modeled engagement frequency, progression pace, and purchase velocity.<code>Automated ETL · RFM · Cohorts</code></li>
+    <li data-stage="STEP 03 · ML CLUSTERING" data-i18n-html="case2_step3"><strong>3. 9 Behavioral Clusters</strong>Classified players into 9 actionable segments using Python ML models.<code>Python · ML Classification</code></li>
+    <li data-stage="STEP 04 · ACTIVATION" data-i18n-html="case2_step4"><strong>4. Campaign Targeting</strong>Connected segment outputs to acquisition bidding and publishing decisions.<code>-85% CAC · +151% LTV</code></li>
    </ol>
   </figure>
  </div>
@@ -111,39 +55,11 @@
  <div class="diagram-box">
   <div class="diagram-box-header"><h4 data-i18n="case3_diag_h4">DIAGRAM OF WORK · GROUNDED RAG &amp; EVALUABLE AGENT WORKFLOW</h4><span data-i18n="case3_diag_span">Task + Schema → Domain RAG Retrieval → Agent Execution → Deterministic Eval Gate</span></div>
   <figure class="diagram-figure">
-   <div class="diagram-svg-wrap">
-    <svg class="diagram-svg" viewBox="0 0 920 150" role="img" aria-labelledby="main-diag-ai-title">
-     <title id="main-diag-ai-title" data-i18n="case3_svg_title">Work diagram for Evaluable AI Workflows: 1. Task and Schema Intake, 2. Retrieved RAG Context, 3. Multi-Step Agent Workflow, 4. Evaluation Harness and Human Review</title>
-     <rect x="8" y="18" width="200" height="114" rx="8" fill="#152a26" stroke="#36584f" stroke-width="1.5"/>
-     <text x="24" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 01 · INTAKE</text>
-     <text x="24" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="case3_svg_s1_title">Task &amp; Constraints</text>
-     <text x="24" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="case3_svg_s1_l1">User intent, locale rules</text>
-     <text x="24" y="104" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="case3_svg_s1_l2">&amp; structured JSON schema</text>
-     <path d="M208 75 L240 75" stroke="#7fd1ae" stroke-width="2"/><polygon points="240,75 232,70 232,80" fill="#7fd1ae"/>
-     <rect x="244" y="18" width="200" height="114" rx="8" fill="#152a26" stroke="#36584f" stroke-width="1.5"/>
-     <text x="260" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 02 · RAG CONTEXT</text>
-     <text x="260" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="case3_svg_s2_title">Retrieved Knowledge</text>
-     <text x="260" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="case3_svg_s2_l1">Glossary, style guides &amp;</text>
-     <text x="260" y="104" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="case3_svg_s2_l2">verified policy chunks</text>
-     <path d="M444 75 L476 75" stroke="#7fd1ae" stroke-width="2"/><polygon points="476,75 468,70 468,80" fill="#7fd1ae"/>
-     <rect x="480" y="18" width="200" height="114" rx="8" fill="#1c3832" stroke="#7fd1ae" stroke-width="1.5"/>
-     <text x="496" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 03 · EXECUTION</text>
-     <text x="496" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="case3_svg_s3_title">Agent Workflow</text>
-     <text x="496" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="case3_svg_s3_l1">Plan, act &amp; cite sources</text>
-     <text x="496" y="104" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="case3_svg_s3_l2">via OpenAI APIs &amp; n8n</text>
-     <path d="M680 75 L712 75" stroke="#7fd1ae" stroke-width="2"/><polygon points="712,75 704,70 704,80" fill="#7fd1ae"/>
-     <rect x="716" y="18" width="196" height="114" rx="8" fill="#152a26" stroke="#a5dc9d" stroke-width="1.5"/>
-     <text x="732" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 04 · EVAL &amp; REVIEW</text>
-     <text x="732" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="case3_svg_s4_title">Verification Gate</text>
-     <text x="732" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="case3_svg_s4_l1">Accuracy &amp; tone checks;</text>
-     <text x="732" y="104" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" data-i18n="case3_svg_s4_l2">flag → human oversight</text>
-    </svg>
-   </div>
    <ol class="diagram-steps" aria-label="Work overview" data-i18n-aria-label="case1_steps_aria">
-    <li data-i18n-html="case3_step1"><strong>1. Task + Constraints</strong>Define input payload, target output schema, and operational boundaries.<code>JSON Schema · Prompt SOP</code></li>
-    <li data-i18n-html="case3_step2"><strong>2. Retrieved Context</strong>Ground generation in curated domain documents, FAQs, and term bases.<code>RAG · Citation Tracking</code></li>
-    <li data-i18n-html="case3_step3"><strong>3. Agent Workflow</strong>Execute multi-step planning and tool routing with explicit state logs.<code>OpenAI APIs · n8n · Python</code></li>
-    <li data-i18n-html="case3_step4"><strong>4. Evaluation + Review</strong>Check accuracy, tone, and failure modes before surfacing to users.<code>Eval Harness · Human Queue</code></li>
+    <li data-stage="STEP 01 · INTAKE" data-i18n-html="case3_step1"><strong>1. Task + Constraints</strong>Define input payload, target output schema, and operational boundaries.<code>JSON Schema · Prompt SOP</code></li>
+    <li data-stage="STEP 02 · RAG CONTEXT" data-i18n-html="case3_step2"><strong>2. Retrieved Context</strong>Ground generation in curated domain documents, FAQs, and term bases.<code>RAG · Citation Tracking</code></li>
+    <li data-stage="STEP 03 · EXECUTION" data-i18n-html="case3_step3"><strong>3. Agent Workflow</strong>Execute multi-step planning and tool routing with explicit state logs.<code>OpenAI APIs · n8n · Python</code></li>
+    <li data-stage="STEP 04 · EVAL &amp; REVIEW" data-i18n-html="case3_step4"><strong>4. Evaluation + Review</strong>Check accuracy, tone, and failure modes before surfacing to users.<code>Eval Harness · Human Queue</code></li>
    </ol>
   </figure>
  </div>

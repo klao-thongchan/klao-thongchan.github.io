@@ -502,9 +502,7 @@ html[lang="th"] .section-title {
   }
 
   .glossary-term {
-    border-bottom: 0;
-    padding: 0;
-    margin: 0;
+    text-decoration: none;
     background: transparent;
   }
 }
@@ -515,21 +513,26 @@ html[lang="th"] .section-title {
   color: inherit;
   line-height: inherit;
   display: inline;
-  padding: 0 1px;
+  padding: 0;
   margin: 0;
   border: 0;
-  border-bottom: 1.5px dotted var(--secondary);
   border-radius: 2px;
   background: transparent;
   cursor: help;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--secondary);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+  text-decoration-skip-ink: auto;
+  transition: background-color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
 .glossary-term:hover,
 .glossary-term:focus-visible,
 .glossary-term[aria-expanded="true"] {
   background-color: var(--bg-accent);
-  border-bottom-style: solid;
+  text-decoration-style: solid;
   outline-offset: 2px;
 }
 
