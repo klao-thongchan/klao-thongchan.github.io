@@ -133,48 +133,11 @@
             <span data-i18n="cap1_diag_span">Architecture flow: Input → Retrieval → Agent Execution → Verification Gate</span>
           </div>
           <figure class="diagram-figure">
-            <div class="diagram-svg-wrap">
-              <svg class="diagram-svg" viewBox="0 0 920 150" role="img" aria-labelledby="diag-ai-title">
-                <title id="diag-ai-title" data-i18n="cap1_svg_title">Diagram of work for Agentic RAG workflow: 1. Task and Schema Intake, 2. Hybrid Context Retrieval, 3. Grounded Agent Execution, 4. Deterministic Eval and Human Escalation</title>
-                <rect x="8" y="18" width="200" height="114" rx="8" fill="#152a26" stroke="#36584f" stroke-width="1.5"/>
-                <text x="24" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 01 · INTAKE</text>
-                <text x="24" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="cap1_svg_s1_title">Task &amp; Schema</text>
-                <text x="24" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap1_svg_s1_l1">Webhook payload, locale</text>
-                <text x="24" y="104" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap1_svg_s1_l2">&amp; strict JSON contract</text>
-
-                <path d="M208 75 L240 75" stroke="#7fd1ae" stroke-width="2"/>
-                <polygon points="240,75 232,70 232,80" fill="#7fd1ae"/>
-
-                <rect x="244" y="18" width="200" height="114" rx="8" fill="#152a26" stroke="#36584f" stroke-width="1.5"/>
-                <text x="260" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 02 · RAG CONTEXT</text>
-                <text x="260" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="cap1_svg_s2_title">Domain Retrieval</text>
-                <text x="260" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap1_svg_s2_l1">Glossary, style guides &amp;</text>
-                <text x="260" y="104" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap1_svg_s2_l2">verified policy chunks</text>
-
-                <path d="M444 75 L476 75" stroke="#7fd1ae" stroke-width="2"/>
-                <polygon points="476,75 468,70 468,80" fill="#7fd1ae"/>
-
-                <rect x="480" y="18" width="200" height="114" rx="8" fill="#1c3832" stroke="#7fd1ae" stroke-width="1.5"/>
-                <text x="496" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 03 · ORCHESTRATION</text>
-                <text x="496" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="cap1_svg_s3_title">Agent + Tool Calls</text>
-                <text x="496" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap1_svg_s3_l1">OpenAI API + n8n router</text>
-                <text x="496" y="104" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap1_svg_s3_l2">with source citations</text>
-
-                <path d="M680 75 L712 75" stroke="#7fd1ae" stroke-width="2"/>
-                <polygon points="712,75 704,70 704,80" fill="#7fd1ae"/>
-
-                <rect x="716" y="18" width="196" height="114" rx="8" fill="#152a26" stroke="#a5dc9d" stroke-width="1.5"/>
-                <text x="732" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 04 · EVAL GATE</text>
-                <text x="732" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="cap1_svg_s4_title">Verify or Escalate</text>
-                <text x="732" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap1_svg_s4_l1">Pass → Auto-publish</text>
-                <text x="732" y="104" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" data-i18n="cap1_svg_s4_l2">Flag → Human review</text>
-              </svg>
-            </div>
             <ol class="diagram-steps" aria-label="Agentic workflow steps">
-              <li data-i18n-html="cap1_step1"><strong>1. Task &amp; Schema Intake</strong>Validate incoming payload and enforce structured output schema.<code>n8n · JSON Schema</code></li>
-              <li data-i18n-html="cap1_step2"><strong>2. Hybrid RAG Lookup</strong>Retrieve top-k domain glossary and policy chunks with citations.<code>Vector + Keyword RAG</code></li>
-              <li data-i18n-html="cap1_step3"><strong>3. Grounded Execution</strong>Generate response constrained to cited context and style rules.<code>OpenAI API · Prompt SOP</code></li>
-              <li data-i18n-html="cap1_step4"><strong>4. Eval &amp; Escalation Gate</strong>Score accuracy, tone, and PII safety; route low-confidence items to humans.<code>Eval Harness · Audit Log</code></li>
+              <li data-stage="STEP 01 · INTAKE" data-i18n-html="cap1_step1"><strong>1. Task &amp; Schema Intake</strong><p>Validate incoming payload and enforce structured output schema.</p><code>n8n · JSON Schema</code></li>
+              <li data-stage="STEP 02 · RAG CONTEXT" data-i18n-html="cap1_step2"><strong>2. Hybrid RAG Lookup</strong><p>Retrieve top-k domain glossary and policy chunks with citations.</p><code>Vector + Keyword RAG</code></li>
+              <li data-stage="STEP 03 · ORCHESTRATION" data-i18n-html="cap1_step3"><strong>3. Grounded Execution</strong><p>Generate response constrained to cited context and style rules.</p><code>OpenAI API · Prompt SOP</code></li>
+              <li data-stage="STEP 04 · EVAL GATE" data-i18n-html="cap1_step4"><strong>4. Eval &amp; Escalation Gate</strong><p>Score accuracy, tone, and PII safety; route low-confidence items to humans.</p><code>Eval Harness · Audit Log</code></li>
             </ol>
           </figure>
         </div>
@@ -208,7 +171,7 @@
             <ul>
               <li data-i18n-html="cap2_deliv_li1"><strong>Machine-learning user classification:</strong> Segmented a 100M+ player base at Garena into 9 actionable behavioral clusters, supporting an 85% reduction in acquisition cost.</li>
               <li data-i18n-html="cap2_deliv_li2"><strong>Cloud data &amp; ETL pipelines:</strong> End-to-end SQL, Python, BigQuery, Hive, and GA4 pipelines powering automated reporting, funnel diagnostics, and payment-operations tracking.</li>
-              <li data-i18n-html="cap2_deliv_li3"><strong>Commercial &amp; P&amp;L forecasting:</strong> Directed player analysis and budget allocation at Giant Whale Studio (498% YoY revenue growth) andGarena (+151% LTV).</li>
+              <li data-i18n-html="cap2_deliv_li3"><strong>Commercial &amp; P&amp;L forecasting:</strong> Directed player analysis and budget allocation at Giant Whale Studio (498% YoY revenue growth) and Garena (+151% LTV).</li>
               <li data-i18n-html="cap2_deliv_li4"><strong>Executive BI &amp; self-serve dashboards:</strong> Looker Studio, Looker, Power BI, and Tableau views translating cohort metrics into weekly publishing decisions.</li>
             </ul>
             <h4 data-i18n="cap2_stack_h4">Core stack &amp; methods</h4>
@@ -233,48 +196,11 @@
             <span data-i18n="cap2_diag_span">Pipeline flow: Event Telemetry → Warehouse ETL → 9-Cluster ML Model → Campaign Targeting</span>
           </div>
           <figure class="diagram-figure">
-            <div class="diagram-svg-wrap">
-              <svg class="diagram-svg" viewBox="0 0 920 150" role="img" aria-labelledby="diag-ml-title">
-                <title id="diag-ml-title" data-i18n="cap2_svg_title">Diagram of work for Behavioral ML Analytics: 1. Telemetry Ingestion, 2. SQL and BigQuery Feature Engineering, 3. 9-Cluster ML Classification, 4. Targeted Campaign and Live-Ops Activation</title>
-                <rect x="8" y="18" width="200" height="114" rx="8" fill="#152a26" stroke="#36584f" stroke-width="1.5"/>
-                <text x="24" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 01 · TELEMETRY</text>
-                <text x="24" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="cap2_svg_s1_title">Event Ingestion</text>
-                <text x="24" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap2_svg_s1_l1">Session logs, purchases,</text>
-                <text x="24" y="104" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap2_svg_s1_l2">GA4 &amp; attribution events</text>
-
-                <path d="M208 75 L240 75" stroke="#7fd1ae" stroke-width="2"/>
-                <polygon points="240,75 232,70 232,80" fill="#7fd1ae"/>
-
-                <rect x="244" y="18" width="200" height="114" rx="8" fill="#152a26" stroke="#36584f" stroke-width="1.5"/>
-                <text x="260" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 02 · WAREHOUSE</text>
-                <text x="260" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="cap2_svg_s2_title">ETL &amp; Features</text>
-                <text x="260" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap2_svg_s2_l1">BigQuery / Hive SQL</text>
-                <text x="260" y="104" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap2_svg_s2_l2">RFM &amp; social graph features</text>
-
-                <path d="M444 75 L476 75" stroke="#7fd1ae" stroke-width="2"/>
-                <polygon points="476,75 468,70 468,80" fill="#7fd1ae"/>
-
-                <rect x="480" y="18" width="200" height="114" rx="8" fill="#1c3832" stroke="#7fd1ae" stroke-width="1.5"/>
-                <text x="496" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 03 · ML MODEL</text>
-                <text x="496" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="cap2_svg_s3_title">9 Behavioral Clusters</text>
-                <text x="496" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap2_svg_s3_l1">Python classification across</text>
-                <text x="496" y="104" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap2_svg_s3_l2">100M+ user profiles</text>
-
-                <path d="M680 75 L712 75" stroke="#7fd1ae" stroke-width="2"/>
-                <polygon points="712,75 704,70 704,80" fill="#7fd1ae"/>
-
-                <rect x="716" y="18" width="196" height="114" rx="8" fill="#152a26" stroke="#a5dc9d" stroke-width="1.5"/>
-                <text x="732" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 04 · ACTIVATION</text>
-                <text x="732" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="cap2_svg_s4_title">Targeting &amp; ROI</text>
-                <text x="732" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap2_svg_s4_l1">Seed audiences &amp; offers</text>
-                <text x="732" y="104" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" data-i18n="cap2_svg_s4_l2">-85% CAC · +151% LTV</text>
-              </svg>
-            </div>
             <ol class="diagram-steps" aria-label="Analytics pipeline steps">
-              <li data-i18n-html="cap2_step1"><strong>1. Raw Telemetry</strong>Collect high-volume gameplay, commerce, and acquisition funnel events.<code>GA4 · Server Logs · Payment DB</code></li>
-              <li data-i18n-html="cap2_step2"><strong>2. Automated ETL</strong>Clean, deduplicate, and aggregate cohort retention and ARPU features.<code>SQL · BigQuery · Hive</code></li>
-              <li data-i18n-html="cap2_step3"><strong>3. Behavioral Clustering</strong>Classify users into 9 distinct engagement and monetization personas.<code>Python · Unsupervised ML</code></li>
-              <li data-i18n-html="cap2_step4"><strong>4. Commercial Action</strong>Feed segment IDs into ad bidding, live-ops bundles, and P&amp;L forecasts.<code>Looker Studio · GTM Execution</code></li>
+              <li data-stage="STEP 01 · TELEMETRY" data-i18n-html="cap2_step1"><strong>1. Raw Telemetry</strong><p>Collect high-volume gameplay, commerce, and acquisition funnel events.</p><code>GA4 · Server Logs · Payment DB</code></li>
+              <li data-stage="STEP 02 · WAREHOUSE" data-i18n-html="cap2_step2"><strong>2. Automated ETL</strong><p>Clean, deduplicate, and aggregate cohort retention and ARPU features.</p><code>SQL · BigQuery · RFM</code></li>
+              <li data-stage="STEP 03 · ML MODEL" data-i18n-html="cap2_step3"><strong>3. Behavioral Clustering</strong><p>Classify users into 9 distinct engagement and monetization personas.</p><code>Python · Unsupervised ML</code></li>
+              <li data-stage="STEP 04 · ACTIVATION" data-i18n-html="cap2_step4"><strong>4. Commercial Action</strong><p>Feed segment IDs into ad bidding, live-ops bundles, and P&amp;L forecasts.</p><code>Looker Studio · GTM Execution</code></li>
             </ol>
           </figure>
         </div>
@@ -333,48 +259,11 @@
             <span data-i18n="cap3_diag_span">Delivery flow: Licensing &amp; PRD → Parallel Integration Streams → UAT Gate → Live Release</span>
           </div>
           <figure class="diagram-figure">
-            <div class="diagram-svg-wrap">
-              <svg class="diagram-svg" viewBox="0 0 920 150" role="img" aria-labelledby="diag-launch-title">
-                <title id="diag-launch-title" data-i18n="cap3_svg_title">Diagram of work for Product Launch and Payment Integration: 1. Commercial Scope and PRD, 2. Localization and Web/CDN Setup, 3. 3P Payment Webhook Integration, 4. Cross-Team UAT and Live Launch</title>
-                <rect x="8" y="18" width="200" height="114" rx="8" fill="#152a26" stroke="#36584f" stroke-width="1.5"/>
-                <text x="24" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 01 · SCOPING</text>
-                <text x="24" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="cap3_svg_s1_title">PRD &amp; Milestones</text>
-                <text x="24" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap3_svg_s1_l1">Align publisher, devs,</text>
-                <text x="24" y="104" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap3_svg_s1_l2">compliance &amp; P&amp;L targets</text>
-
-                <path d="M208 75 L240 75" stroke="#7fd1ae" stroke-width="2"/>
-                <polygon points="240,75 232,70 232,80" fill="#7fd1ae"/>
-
-                <rect x="244" y="18" width="200" height="114" rx="8" fill="#152a26" stroke="#36584f" stroke-width="1.5"/>
-                <text x="260" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 02 · PLATFORM</text>
-                <text x="260" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="cap3_svg_s2_title">L10n, Web &amp; CDN</text>
-                <text x="260" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap3_svg_s2_l1">Term bases, official site,</text>
-                <text x="260" y="104" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap3_svg_s2_l2">MNP &amp; GA4 attribution</text>
-
-                <path d="M444 75 L476 75" stroke="#7fd1ae" stroke-width="2"/>
-                <polygon points="476,75 468,70 468,80" fill="#7fd1ae"/>
-
-                <rect x="480" y="18" width="200" height="114" rx="8" fill="#1c3832" stroke="#7fd1ae" stroke-width="1.5"/>
-                <text x="496" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 03 · MONETIZATION</text>
-                <text x="496" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="cap3_svg_s3_title">3P Payment API</text>
-                <text x="496" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap3_svg_s3_l1">Direct top-up, webhook</text>
-                <text x="496" y="104" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap3_svg_s3_l2">verification &amp; ledger sync</text>
-
-                <path d="M680 75 L712 75" stroke="#7fd1ae" stroke-width="2"/>
-                <polygon points="712,75 704,70 704,80" fill="#7fd1ae"/>
-
-                <rect x="716" y="18" width="196" height="114" rx="8" fill="#152a26" stroke="#a5dc9d" stroke-width="1.5"/>
-                <text x="732" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 04 · LAUNCH GATE</text>
-                <text x="732" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="cap3_svg_s4_title">UAT &amp; Live Ops</text>
-                <text x="732" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap3_svg_s4_l1">End-to-end QA signoff</text>
-                <text x="732" y="104" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" data-i18n="cap3_svg_s4_l2">Thai market release</text>
-              </svg>
-            </div>
             <ol class="diagram-steps" aria-label="Product launch workflow steps">
-              <li data-i18n-html="cap3_step1"><strong>1. Requirements &amp; Scope</strong>Translate commercial contract into technical milestones and risk owners.<code>PRD · Roadmap · RACI</code></li>
-              <li data-i18n-html="cap3_step2"><strong>2. L10n &amp; Web Infrastructure</strong>Deploy official portal, MNP, CDN patch delivery, and Thai localization QA.<code>CDN · memoQ · AI L10n</code></li>
-              <li data-i18n-html="cap3_step3"><strong>3. Payment Integration</strong>Connect 3P payment gateways with signed callbacks and entitlement checks.<code>REST API · Webhooks</code></li>
-              <li data-i18n-html="cap3_step4"><strong>4. UAT &amp; Commercial Go-Live</strong>Execute structured UAT across design, engineering, and payment rails.<code>UAT Plan · Live Telemetry</code></li>
+              <li data-stage="STEP 01 · SCOPING" data-i18n-html="cap3_step1"><strong>1. Requirements &amp; Scope</strong><p>Translate commercial contract into technical milestones and risk owners.</p><code>PRD · Roadmap · RACI</code></li>
+              <li data-stage="STEP 02 · PLATFORM" data-i18n-html="cap3_step2"><strong>2. L10n &amp; Web Infrastructure</strong><p>Deploy official portal, MNP, CDN patch delivery, and Thai localization QA.</p><code>CDN · memoQ · AI L10n</code></li>
+              <li data-stage="STEP 03 · MONETIZATION" data-i18n-html="cap3_step3"><strong>3. Payment Integration</strong><p>Connect 3P payment gateways with signed callbacks and entitlement checks.</p><code>REST API · Webhooks</code></li>
+              <li data-stage="STEP 04 · LAUNCH GATE" data-i18n-html="cap3_step4"><strong>4. UAT &amp; Commercial Go-Live</strong><p>Execute structured UAT across design, engineering, and payment rails.</p><code>UAT Plan · Live Telemetry</code></li>
             </ol>
           </figure>
         </div>
@@ -433,48 +322,11 @@
             <span data-i18n="cap4_diag_span">Security boundary flow: Edge WAF → CSP &amp; Stateless HMAC → Parameterized SQLite → CI Audit</span>
           </div>
           <figure class="diagram-figure">
-            <div class="diagram-svg-wrap">
-              <svg class="diagram-svg" viewBox="0 0 920 150" role="img" aria-labelledby="diag-zt-title">
-                <title id="diag-zt-title" data-i18n="cap4_svg_title">Diagram of work for Zero-Trust Architecture: 1. Edge Worker and NGINX Ingress, 2. Strict CSP and Stateless HMAC Validation, 3. Parameterized Prepared Statements, 4. Automated CI Security Verification</title>
-                <rect x="8" y="18" width="200" height="114" rx="8" fill="#152a26" stroke="#36584f" stroke-width="1.5"/>
-                <text x="24" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 01 · PERIMETER</text>
-                <text x="24" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="cap4_svg_s1_title">Edge Ingress Filter</text>
-                <text x="24" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap4_svg_s1_l1">Cloudflare Worker &amp; NGINX</text>
-                <text x="24" y="104" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap4_svg_s1_l2">drop CGI / PHP probes</text>
-
-                <path d="M208 75 L240 75" stroke="#7fd1ae" stroke-width="2"/>
-                <polygon points="240,75 232,70 232,80" fill="#7fd1ae"/>
-
-                <rect x="244" y="18" width="200" height="114" rx="8" fill="#152a26" stroke="#36584f" stroke-width="1.5"/>
-                <text x="260" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 02 · SERVICE</text>
-                <text x="260" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="cap4_svg_s2_title">HMAC &amp; Schema Gate</text>
-                <text x="260" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap4_svg_s2_l1">Timing-safe token auth &amp;</text>
-                <text x="260" y="104" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap4_svg_s2_l2">prototype-pollution guard</text>
-
-                <path d="M444 75 L476 75" stroke="#7fd1ae" stroke-width="2"/>
-                <polygon points="476,75 468,70 468,80" fill="#7fd1ae"/>
-
-                <rect x="480" y="18" width="200" height="114" rx="8" fill="#1c3832" stroke="#7fd1ae" stroke-width="1.5"/>
-                <text x="496" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 03 · PERSISTENCE</text>
-                <text x="496" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="cap4_svg_s3_title">Prepared SQL Layer</text>
-                <text x="496" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap4_svg_s3_l1">Parameterized SQLite &amp;</text>
-                <text x="496" y="104" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap4_svg_s3_l2">shadow consistency diff</text>
-
-                <path d="M680 75 L712 75" stroke="#7fd1ae" stroke-width="2"/>
-                <polygon points="712,75 704,70 704,80" fill="#7fd1ae"/>
-
-                <rect x="716" y="18" width="196" height="114" rx="8" fill="#152a26" stroke="#a5dc9d" stroke-width="1.5"/>
-                <text x="732" y="44" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STEP 04 · GOVERNANCE</text>
-                <text x="732" y="68" fill="#eef3e9" font-family="Inter, sans-serif" font-size="13" font-weight="600" data-i18n="cap4_svg_s4_title">Automated Verification</text>
-                <text x="732" y="88" fill="#b1c4ba" font-family="Inter, sans-serif" font-size="11" data-i18n="cap4_svg_s4_l1">CSP, link &amp; unit tests</text>
-                <text x="732" y="104" fill="#a5dc9d" font-family="ui-monospace, monospace" font-size="10" data-i18n="cap4_svg_s4_l2">verify.js / verify_prod.js</text>
-              </svg>
-            </div>
             <ol class="diagram-steps" aria-label="Zero-trust architecture steps">
-              <li data-i18n-html="cap4_step1"><strong>1. Edge Perimeter</strong>Intercept malformed query strings and legacy scanner paths before origin.<code>Cloudflare Worker · NGINX</code></li>
-              <li data-i18n-html="cap4_step2"><strong>2. Stateless Service Auth</strong>Validate HMAC-SHA256 signatures and strict allowlisted JSON schemas.<code>Node.js 22 LTS · Crypto</code></li>
-              <li data-i18n-html="cap4_step3"><strong>3. Parameterized Data</strong>Execute prepared SQL statements and verify shadow-read consistency.<code>SQLite · Prepared Queries</code></li>
-              <li data-i18n-html="cap4_step4"><strong>4. Continuous Audit</strong>Run pre-release security, CSP, and unit verification across staging and prod.<code>verify.js · Read-Only Docker</code></li>
+              <li data-stage="STEP 01 · PERIMETER" data-i18n-html="cap4_step1"><strong>1. Edge Perimeter</strong><p>Intercept malformed query strings and legacy scanner paths before origin.</p><code>Cloudflare Worker · NGINX</code></li>
+              <li data-stage="STEP 02 · SERVICE" data-i18n-html="cap4_step2"><strong>2. Stateless Service Auth</strong><p>Validate HMAC-SHA256 signatures and strict allowlisted JSON schemas.</p><code>Node.js 22 LTS · Crypto</code></li>
+              <li data-stage="STEP 03 · PERSISTENCE" data-i18n-html="cap4_step3"><strong>3. Parameterized Data</strong><p>Execute prepared SQL statements and verify shadow-read consistency.</p><code>SQLite · Prepared Queries</code></li>
+              <li data-stage="STEP 04 · GOVERNANCE" data-i18n-html="cap4_step4"><strong>4. Continuous Audit</strong><p>Run pre-release security, CSP, and unit verification across staging and prod.</p><code>verify.js · Read-Only Docker</code></li>
             </ol>
           </figure>
         </div>
@@ -616,6 +468,9 @@
 
 <footer class="container footer">
   <p>© <span id="current-year">2026</span> Thongchan Thananate</p>
-  <a href="#top" data-i18n="footer_back_top" data-analytics-event="navigation_click" data-analytics-param-destination-section="top" data-analytics-param-navigation-location="footer" data-analytics-param-link-label="Back to top">Back to top ↑</a>
+  <nav class="footer-links" aria-label="Footer" data-i18n-aria-label="footer_nav_aria">
+    <a href="../docs/index.html" data-i18n="footer_docs" data-analytics-event="navigation_click" data-analytics-param-destination-section="docs_page" data-analytics-param-navigation-location="footer" data-analytics-param-link-label="Documents">Documents ↗</a>
+    <a href="#top" data-i18n="footer_back_top" data-analytics-event="navigation_click" data-analytics-param-destination-section="top" data-analytics-param-navigation-location="footer" data-analytics-param-link-label="Back to top">Back to top ↑</a>
+  </nav>
 </footer>
 </body></html>

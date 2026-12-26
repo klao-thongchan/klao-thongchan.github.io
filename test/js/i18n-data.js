@@ -585,11 +585,11 @@ export const TRANSLATIONS = {
       env_th_test: 'Test Staging',
 
       env_r1_dim: 'Base URL & Path',
-      env_r1_prod: 'Root site (<code class="doc-code">/</code>, <code class="doc-code">/capabilities/</code>, <code class="doc-code">/cv/</code>)',
+      env_r1_prod: 'Root site (<code class="doc-code">/</code>, <code class="doc-code">/capabilities/</code>, <code class="doc-code">/docs/</code>, <code class="doc-code">/cv/</code>)',
       env_r1_test: 'Subpath แยกต่างหาก (<code class="doc-code">/test/</code>, <code class="doc-code">/test/capabilities/</code>, <code class="doc-code">/test/docs/</code>)',
 
       env_r2_dim: 'Version Manifest',
-      env_r2_prod: '<code class="doc-code">version.json</code> &amp; <code class="doc-code">js/version-meta.js</code> (1.3.3)',
+      env_r2_prod: '<code class="doc-code">version.json</code> &amp; <code class="doc-code">js/version-meta.js</code> (1.3.6)',
       env_r2_test: '<code class="doc-code">test/version.json</code> &amp; <code class="doc-code">test/js/version-meta.js</code> (ปรับเวอร์ชันแยกอิสระ)',
 
       env_r3_dim: 'Preview Banner',
@@ -609,7 +609,7 @@ export const TRANSLATIONS = {
       env_r6_test: '<code class="doc-code">environment: \'test\'</code>, <code class="doc-code">debug_mode: true</code> และบันทึก console log',
 
       env_r7_dim: 'Documents Link Rollout',
-      env_r7_prod: 'ยังไม่เปิดแสดงบน Production รอผล QA และตรวจทานหน้าเว็บ',
+      env_r7_prod: 'เปิดใช้แล้วใน Footer ของทุกหน้าบน Production (<code class="doc-code">/docs/</code>)',
       env_r7_test: 'เปิดใช้แล้วใน Footer ของทุกหน้าภายใต้ <code class="doc-code">/test/</code> เพื่อพรีวิว',
 
       env_r8_dim: 'Automated Verification Gate',
@@ -635,7 +635,7 @@ export const TRANSLATIONS = {
       qa2_li4: 'คง Production ไว้ตามเดิมจนกว่าหน้าเว็บ Staging คำแปลสองภาษา และ Smoke Checks จะผ่านการอนุมัติ โดยการ push ต้องอาศัยคำสั่งยืนยันจากผู้ดูแล',
 
       docs_cta_h3: 'สำรวจพอร์ตโฟลิโอและแผนผังระบบ',
-      docs_cta_p: 'กลับไปหน้าภาพรวม Staging หรือเปิดดูแผนผังความสามารถด้าน AI Workflows, ML Segmentation, การเปิดตัว Product และ Zero-Trust Architecture',
+      docs_cta_p: 'กลับไปหน้าภาพรวมหรือเปิดดูแผนผังความสามารถด้าน AI Workflows, ML Segmentation, การเปิดตัว Product และ Zero-Trust Architecture',
       docs_cta_btn1: 'กลับหน้าหลัก ←',
       docs_cta_btn2: 'ดู Capabilities & Diagrams ↗'
     },

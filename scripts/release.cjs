@@ -3,8 +3,8 @@ const path = require('node:path');
 const cp = require('node:child_process');
 const http = require('node:http');
 const root = path.resolve(__dirname, '..');
-const fixed = ['index.html', 'capabilities/index.html', 'cv/index.html', '404.html', 'css/portfolio.css', 'cv/css/cv.css', 'cv/js/cv.js'];
-const modules = ['app', 'capabilities', 'i18n', 'i18n-data', 'analytics', 'cursor-field', 'theme', 'utilities'].map(name => `js/${name}.js`);
+const fixed = ['index.html', 'capabilities/index.html', 'docs/index.html', 'cv/index.html', '404.html', 'css/portfolio.css', 'cv/css/cv.css', 'cv/js/cv.js'];
+const modules = ['app', 'capabilities', 'docs', 'i18n', 'i18n-data', 'glossary', 'analytics', 'cursor-field', 'theme', 'utilities'].map(name => `js/${name}.js`);
 const diagrams = fs.readdirSync(path.join(root, 'test/assets/capabilities')).filter(name => name.endsWith('.svg')).map(name => `assets/capabilities/${name}`);
 const matrix = [...fixed, ...modules, ...diagrams].map(destination => ({source:`test/${destination}`, destination}));
 function run(command, args) {
@@ -26,7 +26,7 @@ async function smoke() {
   });
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   try {
-    for(const route of ['/','/capabilities/','/cv/','/404.html']) {
+    for(const route of ['/','/capabilities/','/docs/','/cv/','/404.html']) {
       const response=await fetch(`http://127.0.0.1:${server.address().port}${route}`);
       const html=await response.text();
       if(response.status!==200 || /preview-bar|klao:test:/.test(html)) throw Error(`Production smoke failed: ${route}`);

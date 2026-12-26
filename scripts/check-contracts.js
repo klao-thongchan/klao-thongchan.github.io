@@ -136,7 +136,7 @@ async function checkContracts(root, { syntax = true } = {}) {
         if (reference.startsWith('.') && !fs.existsSync(path.resolve(root, path.dirname(file), reference))) fail(file, `missing JS import: ${reference}`);
       }
     }
-    for (const file of ['js/app.js', 'js/capabilities.js', 'js/theme.js', 'js/i18n.js']) {
+    for (const file of ['js/app.js', 'js/capabilities.js', 'js/docs.js', 'js/theme.js', 'js/i18n.js']) {
       const key = file.endsWith('i18n.js') ? 'lang' : 'theme';
       if (!read(prefix + file).includes(`klao:${environment}:${key}`)) fail(prefix + file, `missing isolated ${key} namespace`);
     }

@@ -11,6 +11,7 @@
 
 import { BUILD_META } from '../../js/version-meta.js';
 import { initI18n, getUiString } from '../../js/i18n.js';
+import { initGlossary } from '../../js/glossary.js';
 
 /**
  * Initializes CV-specific interactive controls (such as the print actions).
@@ -59,4 +60,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initializeCvPage();
   injectVersionIndicator();
   initI18n('cv');
+  initGlossary('.page');
 });

@@ -11,6 +11,7 @@ const path = require('path');
 const BASE_DIR = path.resolve(__dirname);
 const INDEX_HTML = path.join(BASE_DIR, 'index.html');
 const CAPABILITIES_INDEX_HTML = path.join(BASE_DIR, 'capabilities/index.html');
+const DOCS_INDEX_HTML = path.join(BASE_DIR, 'docs/index.html');
 const CV_INDEX_HTML = path.join(BASE_DIR, 'cv/index.html');
 const NOT_FOUND_HTML = path.join(BASE_DIR, '404.html');
 
@@ -31,6 +32,7 @@ function assertFileExists(filePath, description) {
 const expectedFiles = [
   INDEX_HTML,
   CAPABILITIES_INDEX_HTML,
+  DOCS_INDEX_HTML,
   CV_INDEX_HTML,
   NOT_FOUND_HTML,
   path.join(BASE_DIR, 'robots.txt'),
@@ -61,8 +63,10 @@ const expectedFiles = [
   path.join(BASE_DIR, 'css/tailwind.css'),
   path.join(BASE_DIR, 'js/app.js'),
   path.join(BASE_DIR, 'js/capabilities.js'),
+  path.join(BASE_DIR, 'js/docs.js'),
   path.join(BASE_DIR, 'js/i18n.js'),
   path.join(BASE_DIR, 'js/i18n-data.js'),
+  path.join(BASE_DIR, 'js/glossary.js'),
   path.join(BASE_DIR, 'js/analytics.js'),
   path.join(BASE_DIR, 'js/theme.js'),
   path.join(BASE_DIR, 'js/navigation.js'),
@@ -105,6 +109,7 @@ function verifyHtmlReferences(htmlPath, forbiddenStrings, requiredStrings) {
 
 verifyHtmlReferences(INDEX_HTML, ['../css/style.css', '../js/main.js', '../assets/img/favicon/'], ['css/portfolio.css', 'js/app.js', 'assets/img/favicon/']);
 verifyHtmlReferences(CAPABILITIES_INDEX_HTML, ['../../assets/img/favicon/', '../css/style.css', '../js/main.js'], ['../css/portfolio.css', '../js/capabilities.js', '../assets/img/favicon/']);
+verifyHtmlReferences(DOCS_INDEX_HTML, ['TEST PREVIEW', 'preview-bar', 'preview-version', 'klao:test:', '— Test', '../../assets/img/favicon/'], ['../css/portfolio.css', '../js/docs.js', '../assets/img/favicon/', 'name="robots" content="index, follow"', 'rel="canonical"']);
 verifyHtmlReferences(CV_INDEX_HTML, ['style.css', 'main.js', 'onclick="window.print()"', '../../assets/img/favicon/', 'Thongchan_Thananate_CV.pdf'], ['css/cv.css', 'js/cv.js', '../assets/img/favicon/']);
 
 // Release isolation: production must be indexable, free of preview-bar/test UI, and use production preferences.
@@ -112,7 +117,7 @@ for (const htmlPath of [INDEX_HTML, CAPABILITIES_INDEX_HTML, CV_INDEX_HTML]) {
   verifyHtmlReferences(htmlPath, ['noindex', 'TEST PREVIEW', 'preview-bar', 'preview-version', '/test/', '— Test'], ['name="robots" content="index, follow"', 'rel="canonical"']);
 }
 verifyHtmlReferences(NOT_FOUND_HTML, ['TEST PREVIEW', 'preview-bar', 'preview-version', '/test/', '— Test', 'Test Staging'], ['noindex', "script-src 'none'"]);
-for (const jsFile of ['js/app.js', 'js/capabilities.js', 'js/theme.js']) {
+for (const jsFile of ['js/app.js', 'js/capabilities.js', 'js/docs.js', 'js/theme.js']) {
   verifyHtmlReferences(path.join(BASE_DIR, jsFile), ['klao:test:theme', 'preview-version'], ['klao:prod:theme']);
 }
 verifyHtmlReferences(path.join(BASE_DIR, 'js/i18n.js'), ['klao:test:lang'], ['klao:prod:lang']);
@@ -143,7 +148,7 @@ function verifyLocalHtmlReferences(htmlPath) {
   }
 }
 
-[INDEX_HTML, CAPABILITIES_INDEX_HTML, CV_INDEX_HTML, NOT_FOUND_HTML].forEach(verifyLocalHtmlReferences);
+[INDEX_HTML, CAPABILITIES_INDEX_HTML, DOCS_INDEX_HTML, CV_INDEX_HTML, NOT_FOUND_HTML].forEach(verifyLocalHtmlReferences);
 
 // 4. Simple JS Import syntax check
 function verifyJsSyntax(jsPath) {
@@ -172,8 +177,10 @@ function verifyJsSyntax(jsPath) {
 const jsFiles = [
   path.join(BASE_DIR, 'js/app.js'),
   path.join(BASE_DIR, 'js/capabilities.js'),
+  path.join(BASE_DIR, 'js/docs.js'),
   path.join(BASE_DIR, 'js/i18n.js'),
   path.join(BASE_DIR, 'js/i18n-data.js'),
+  path.join(BASE_DIR, 'js/glossary.js'),
   path.join(BASE_DIR, 'js/cursor-field.js'),
   path.join(BASE_DIR, 'js/analytics.js'),
   path.join(BASE_DIR, 'js/theme.js'),
@@ -337,6 +344,7 @@ async function auditProductionI18n() {
     const pagesToCheck = [
       { file: INDEX_HTML, ns: 'portfolio' },
       { file: CAPABILITIES_INDEX_HTML, ns: 'capabilities' },
+      { file: DOCS_INDEX_HTML, ns: 'docs' },
       { file: CV_INDEX_HTML, ns: 'cv' }
     ];
 
@@ -362,7 +370,45 @@ async function auditProductionI18n() {
     }
 
     assert.ok(totalKeysChecked > 150, `Expected >150 localized DOM keys, found ${totalKeysChecked}`);
-    console.log(`[OK] Verified: ${totalKeysChecked} localization attributes across Portfolio, Capabilities, and CV resolve to Thai translations.`);
+    console.log(`[OK] Verified: ${totalKeysChecked} localization attributes across Portfolio, Capabilities, Docs, and CV resolve to Thai translations.`);
+
+    // Check zero occurrences of "ผม" in Thai dictionary
+    const findPronoun = (obj, prefix = '') => {
+      for (const [k, v] of Object.entries(obj)) {
+        const keyPath = prefix ? `${prefix}.${k}` : k;
+        if (typeof v === 'string' && v.includes('ผม')) {
+          console.error(`[i18n Error] Disallowed pronoun "ผม" found in TRANSLATIONS.th.${keyPath}`);
+          errors++;
+        } else if (v && typeof v === 'object') {
+          findPronoun(v, keyPath);
+        }
+      }
+    };
+    findPronoun(TRANSLATIONS.th);
+    console.log('[OK] Verified: zero "ผม" occurrences in TRANSLATIONS.th.');
+
+    // Audit bilingual technical glossary dictionary
+    const { GLOSSARY } = await import('./js/glossary.js');
+    for (const requiredTerm of ['RACI', 'L10n', 'MNP', 'CDN']) {
+      if (!Object.hasOwn(GLOSSARY, requiredTerm)) {
+        console.error(`[Glossary Error] Missing required glossary term "${requiredTerm}" in js/glossary.js`);
+        errors++;
+      }
+    }
+    const glossaryEntries = Object.entries(GLOSSARY);
+    for (const [term, entry] of glossaryEntries) {
+      for (const field of ['full', 'en', 'th']) {
+        if (typeof entry?.[field] !== 'string' || entry[field].trim().length === 0) {
+          console.error(`[Glossary Error] Empty "${field}" text for glossary term "${term}"`);
+          errors++;
+        }
+      }
+      if (entry?.th?.includes('ผม')) {
+        console.error(`[Glossary Error] Disallowed pronoun "ผม" found in GLOSSARY.${term}.th`);
+        errors++;
+      }
+    }
+    console.log(`[OK] Verified: ${glossaryEntries.length} bilingual technical glossary terms pass completeness and pronoun-free checks.`);
   } catch (err) {
     console.error('[i18n Error] Failed production i18n localization completeness check:', err);
     errors++;
@@ -403,7 +449,7 @@ function auditProductionAnalyticsAndSitemap() {
     }
 
     // B. Verify tracked production pages load gtag.js & analytics.js once and include GA4 CSP hosts
-    const trackedPages = [INDEX_HTML, CAPABILITIES_INDEX_HTML, CV_INDEX_HTML];
+    const trackedPages = [INDEX_HTML, CAPABILITIES_INDEX_HTML, DOCS_INDEX_HTML, CV_INDEX_HTML];
     const emailPattern = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/;
     const phonePattern = /(?:\+?\d{1,4}[-.\s]?)?(?:\(?\d{2,3}\)?[-.\s]?\d{3}[-.\s]?\d{4})/;
     let totalEventsAudited = 0;
@@ -470,7 +516,7 @@ function auditProductionAnalyticsAndSitemap() {
 
     // D. Verify sitemap.xml covers all production pages
     const sitemapContent = fs.readFileSync(path.join(BASE_DIR, 'sitemap.xml'), 'utf8');
-    for (const loc of ['https://klao-thongchan.github.io/', 'https://klao-thongchan.github.io/capabilities/', 'https://klao-thongchan.github.io/cv/']) {
+    for (const loc of ['https://klao-thongchan.github.io/', 'https://klao-thongchan.github.io/capabilities/', 'https://klao-thongchan.github.io/docs/', 'https://klao-thongchan.github.io/cv/']) {
       if (!sitemapContent.includes(`<loc>${loc}</loc>`)) {
         console.error(`[SEO Error] sitemap.xml missing URL: ${loc}`);
         errors++;
@@ -483,12 +529,70 @@ function auditProductionAnalyticsAndSitemap() {
   }
 }
 
+async function auditProductionUiStandards() {
+  console.log('[UI Standard Audit] Verifying diagram-steps inline-flow wrapping and glossary CSS rules...');
+  try {
+    const stepStructureRegex = /^\s*<strong>[\s\S]*?<\/strong>\s*<p>[\s\S]+?<\/p>\s*<code>[\s\S]*?<\/code>\s*$/;
+    const olRegex = /<ol\b[^>]*class=["'][^"']*\bdiagram-steps\b[^"']*["'][^>]*>([\s\S]*?)<\/ol>/gi;
+    const liRegex = /<li\b[^>]*>([\s\S]*?)<\/li>/gi;
+    let htmlStepsChecked = 0;
+
+    for (const htmlFile of [INDEX_HTML, CAPABILITIES_INDEX_HTML, DOCS_INDEX_HTML]) {
+      const html = fs.readFileSync(htmlFile, 'utf8');
+      const rel = path.relative(BASE_DIR, htmlFile);
+      let olMatch;
+      olRegex.lastIndex = 0;
+      while ((olMatch = olRegex.exec(html)) !== null) {
+        let liMatch;
+        liRegex.lastIndex = 0;
+        while ((liMatch = liRegex.exec(olMatch[1])) !== null) {
+          htmlStepsChecked++;
+          if (!stepStructureRegex.test(liMatch[1])) {
+            console.error(`[UI Standard Error] .diagram-steps <li> in ${rel} must use <strong>...</strong><p>...</p><code>...</code> with no bare prose text: ${liMatch[1].slice(0, 80)}`);
+            errors++;
+          }
+        }
+      }
+    }
+
+    const { TRANSLATIONS } = await import('./js/i18n-data.js');
+    let thStepsChecked = 0;
+    for (const ns of ['portfolio', 'capabilities', 'docs']) {
+      const dict = TRANSLATIONS.th?.[ns] || {};
+      for (const [key, val] of Object.entries(dict)) {
+        if (!/_step[1-4]$/.test(key)) continue;
+        thStepsChecked++;
+        if (typeof val !== 'string' || !stepStructureRegex.test(val)) {
+          console.error(`[UI Standard Error] TRANSLATIONS.th.${ns}.${key} must use <strong>...</strong><p>...</p><code>...</code> with no bare prose text.`);
+          errors++;
+        }
+      }
+    }
+
+    for (const cssRel of ['css/portfolio.css', 'cv/css/cv.css']) {
+      const css = fs.readFileSync(path.join(BASE_DIR, cssRel), 'utf8');
+      const termBlocks = [...css.matchAll(/\.glossary-term\s*\{([^}]*)\}/g)];
+      const hasInherit = termBlocks.some(m => /text-align\s*:\s*inherit\b/.test(m[1]));
+      if (!hasInherit) {
+        console.error(`[UI Standard Error] .glossary-term in ${cssRel} must set text-align: inherit.`);
+        errors++;
+      }
+    }
+
+    console.log(`[OK] Verified: ${htmlStepsChecked} HTML .diagram-steps items, ${thStepsChecked} Thai i18n step strings, and .glossary-term text-align rules.`);
+  } catch (err) {
+    console.error('[UI Standard Error] Failed UI layout standard audit:', err);
+    errors++;
+  }
+}
+
 (async () => {
   auditProductionSecurityHarness();
   auditProductionEdgeIngress();
   await auditProductionServicesAndData();
   await auditProductionI18n();
   auditProductionAnalyticsAndSitemap();
+  await auditProductionUiStandards();
 
   // Summary
   if (errors > 0) {

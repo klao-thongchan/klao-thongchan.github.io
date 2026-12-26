@@ -2,6 +2,7 @@
 import { initTheme } from './theme.js';
 import { initCurrentYear, initVersionIndicator } from './utilities.js';
 import { initI18n, getDomainDescription, syncLocalizedThemeLabel } from './i18n.js';
+import { initGlossary } from './glossary.js';
 
 const validDomains = new Set(['all', 'ai', 'analytics', 'launch', 'architecture']);
 
@@ -9,6 +10,7 @@ initTheme();
 initCurrentYear();
 initVersionIndicator();
 initI18n('capabilities');
+initGlossary();
 
 const themeButton = document.querySelector('.theme-toggle');
 syncLocalizedThemeLabel();

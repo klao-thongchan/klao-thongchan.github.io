@@ -2,6 +2,7 @@
 import { initTheme } from './theme.js';
 import { initCurrentYear, initVersionIndicator } from './utilities.js';
 import { initI18n, getPerspectiveDescription, syncLocalizedThemeLabel } from './i18n.js';
+import { initGlossary } from './glossary.js';
 
 const perspectives = {
   all: { order: ['launch', 'analytics', 'ai'] },
@@ -13,6 +14,7 @@ initTheme();
 initCurrentYear();
 initVersionIndicator();
 initI18n('portfolio');
+initGlossary();
 
 const themeButton = document.querySelector('.theme-toggle');
 syncLocalizedThemeLabel();
